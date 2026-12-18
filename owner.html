@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digispex — Owner Dashboard</title>
+  <meta name="description"
+    content="Digispex Owner Dashboard — View sales analytics, revenue charts, and order reports.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0f1c">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/admin.css?v=10">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/ui-luxury.css?v=2">
+  <script src="javascript/theme.js"></script>
+  <script>
+    /* Owner guard */
+    (function () {
+      try {
+        const s = JSON.parse(localStorage.getItem('ds_auth_session'));
+        if (!s || s.role !== 'owner') {
+          try {
+            const log = JSON.parse(localStorage.getItem('ds_audit_log') || '[]');
+            log.unshift({
+              id: 'audit_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              ts: new Date().toISOString(),
+              type: 'security_unauthorized_access',
+              severity: 'security',
+              actor: s ? (s.name || s.email) : 'Unauthenticated Guest',
+              actorRole: s ? s.role : 'guest',
+              actorEmail: s ? s.email : '',
+              target: 'Owner Panel (owner.html)',
+              details: `Blocked unauthorized access attempt: user role '${s ? s.role : 'none'}' is not 'owner'.`
+            });
+            localStorage.setItem('ds_audit_log', JSON.stringify(log.slice(0, 500)));
+          } catch(e) {}
+          window.location.replace('login.html');
+        }
+      } catch { window.location.replace('login.html'); }
+    })();
+  </script>
+  <!-- Owner Dashboard styles are in admin.css -->
+</head>
+
+<body>
+<div class="owner-layout">
+  <aside class="owner-sidebar" id="ownerSidebar">
+    <div class="owner-sidebar-header">
+      <div class="nav-logo" style="cursor: default; pointer-events: none; user-select: none;">
+        <img src="assets/logo.png" class="nav-logo-img" alt="Digispex Logo" onerror="this.style.display='none';this.nextElementSibling.nextElementSibling.style.display='inline-block'">
+        <span class="logo-text">Digispex</span>
+        <span class="logo-dot" style="display:none"></span>
+      </div>
+      <button class="owner-sidebar-close" id="ownerSidebarClose" onclick="toggleOwnerSidebar(false)" aria-label="Close Navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="owner-nav-links">
+      <button class="owner-nav-btn active" id="btn-tab-dashboard" onclick="switchOwnerTab('dashboard')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Dashboard
+      </button>
+      <button class="owner-nav-btn" id="btn-tab-reports" onclick="switchOwnerTab('reports')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Reports
+      </button>
+      <button class="owner-nav-btn" id="btn-tab-orders" onclick="switchOwnerTab('orders')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Orders
+      </button>
+      <button class="owner-nav-btn" id="btn-tab-customers" onclick="switchOwnerTab('customers')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Customers
+      </button>
+      <button class="owner-nav-btn" id="btn-tab-logs" onclick="switchOwnerTab('logs')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> System Logs
+      </button>
+      <div class="sidebar-spacer"></div>
+      <button class="owner-nav-btn" id="btn-tab-settings" onclick="if(window.innerWidth<=900)toggleOwnerSidebar(false);openOwnerSettingsModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Account Management
+      </button>
+    </div>
+  </aside>
+  <div class="owner-sidebar-backdrop" id="ownerSidebarBackdrop" onclick="toggleOwnerSidebar(false)"></div>
+  <div class="owner-main">
+    <div class="owner-header">
+      <div class="owner-header-left">
+        <button class="owner-menu-toggle" id="ownerMenuToggle" onclick="toggleOwnerSidebar(true)" aria-label="Open Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="owner-header-right">
+        <button class="admin-theme-btn" id="adminThemeBtn" onclick="toggleAdminTheme()" title="Switch Theme"><svg
+            width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="4" />
+            <line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="2" y1="12" x2="4" y2="12" />
+            <line x1="20" y1="12" x2="22" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg></button>
+        <button class="btn-nav logout" onclick="handleLogout()">Log Out</button>
+      </div>
+    </div>
+    
+
+    <div class="owner-wrap">
+      
+      <!-- TAB: DASHBOARD -->
+      <div id="tab-dashboard" class="owner-tab-content active">
+        <div class="owner-hero-inner">
+          <div>
+            <div class="owner-title">Sales <span>Overview</span></div>
+            <div class="owner-sub" id="ownerSub">Welcome, Owner · Updated Live</div>
+          </div>
+          <div class="range-pills">
+            <button class="range-pill active" onclick="setRange(7,this)">7 days</button>
+            <button class="range-pill" onclick="setRange(30,this)">30 days</button>
+            <button class="range-pill" onclick="setRange(90,this)">90 days</button>
+            <button class="range-pill" onclick="setRange(0,this)">All time</button>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="kpiRow"></div>
+
+        <div class="full-width-chart">
+          <div class="chart-box-title">Revenue</div>
+          <canvas id="chartRevenue" height="350"></canvas>
+        </div>
+
+        <div class="owner-grid">
+          <div class="widget-box">
+            <div class="widget-title">
+              <div>
+                <span>Top Selling Products</span>
+                <div class="widget-sub-title">Ranked by revenue generation</div>
+              </div>
+              <span class="widget-chip">Top 10</span>
+            </div>
+            <div class="table-wrap">
+              <table class="top-tbl">
+                <thead>
+                  <tr><th style="width:50px">Rank</th><th>Product</th><th>Units Sold</th><th style="text-align:right">Revenue (₱)</th></tr>
+                </thead>
+                <tbody id="topTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="widget-box">
+            <div class="widget-title">
+              <div>
+                <span>Order Status Distribution</span>
+                <div class="widget-sub-title">Fulfillment pipeline breakdown</div>
+              </div>
+            </div>
+            <div style="height: 250px; position: relative;">
+              <canvas id="chartStatus"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: REPORTS -->
+      <div id="tab-reports" class="owner-tab-content">
+        <div class="owner-hero-inner" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem">
+          <div>
+            <div class="owner-title">Business <span>Reports</span></div>
+            <div class="owner-sub" style="margin-top:0.25rem">Generate comprehensive sales analytics, inventory valuations, and financial ledger reports.</div>
+          </div>
+        </div>
+
+        <!-- 1. Sales Report -->
+        <div class="widget-box" style="margin-top: 1rem;">
+          <div class="widget-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span>Sales Report</span>
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <select id="reportsSalesFilter" onchange="renderReports()" style="background:var(--bg2); color:var(--text1); border:1px solid var(--border); padding:0.35rem 0.6rem; border-radius:4px; font-size:0.82rem;">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+              </select>
+              <button onclick="exportOwnerReportExcel('sales')" class="btn-secondary" title="Export Sales to Excel" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:4px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Excel
+              </button>
+              <button onclick="exportOwnerReportPDF('sales')" class="btn-secondary" title="Export Sales to PDF" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:4px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                PDF
+              </button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1rem;">
+            <div style="background:var(--s2); padding:1rem; border-radius:8px;">
+              <div style="color:var(--text3); font-size:0.8rem; text-transform:uppercase;">Total Revenue</div>
+              <div id="repSalesRevenue" style="font-size:1.5rem; font-weight:700; color:var(--accent);">₱0</div>
+            </div>
+            <div style="background:var(--s2); padding:1rem; border-radius:8px;">
+              <div style="color:var(--text3); font-size:0.8rem; text-transform:uppercase;">Total Orders</div>
+              <div id="repSalesOrders" style="font-size:1.5rem; font-weight:700;">0</div>
+            </div>
+            <div style="background:var(--s2); padding:1rem; border-radius:8px;">
+              <div style="color:var(--text3); font-size:0.8rem; text-transform:uppercase;">Average Order Value</div>
+              <div id="repSalesAvg" style="font-size:1.5rem; font-weight:700; color:#10b981;">₱0</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="orders-tbl">
+              <thead>
+                <tr><th>Top Products</th><th>Units Sold</th><th style="text-align:right">Revenue (₱)</th></tr>
+              </thead>
+              <tbody id="repSalesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Inventory Report -->
+        <div class="widget-box" style="margin-top: 1rem;">
+          <div class="widget-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span>Inventory Report</span>
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <button onclick="exportOwnerReportExcel('inventory')" class="btn-secondary" title="Export Inventory to Excel" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:4px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Excel
+              </button>
+              <button onclick="exportOwnerReportPDF('inventory')" class="btn-secondary" title="Export Inventory to PDF" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:4px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                PDF
+              </button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1rem;">
+            <div style="background:var(--s2); padding:1rem; border-radius:8px;">
+              <div style="color:var(--text3); font-size:0.8rem; text-transform:uppercase;">Total Products</div>
+              <div id="repInvTotal" style="font-size:1.5rem; font-weight:700;">0</div>
+            </div>
+            <div style="background:var(--s2); padding:1rem; border-radius:8px;">
+              <div style="color:var(--text3); font-size:0.8rem; text-transform:uppercase;">Low Stock (&lt;10)</div>
+              <div id="repInvLow" style="font-size:1.5rem; font-weight:700; color:#f59e0b;">0</div>
+            </div>
+            <div style="background:var(--s2); padding:1rem; border-radius:8px;">
+              <div style="color:var(--text3); font-size:0.8rem; text-transform:uppercase;">Out of Stock</div>
+              <div id="repInvOut" style="font-size:1.5rem; font-weight:700; color:#ef4444;">0</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="orders-tbl">
+              <thead>
+                <tr><th>Product</th><th>Stock Count</th><th>Status</th></tr>
+              </thead>
+              <tbody id="repInvTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Transaction Report -->
+        <div class="widget-box" style="margin-top: 1rem;">
+          <div class="widget-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span>Transaction Report</span>
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <select id="repTransStatus" onchange="renderReports()" style="background:var(--bg2); color:var(--text1); border:1px solid var(--border); padding:0.35rem 0.6rem; border-radius:4px; font-size:0.82rem;">
+                <option value="all">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button onclick="exportOwnerReportExcel('transactions')" class="btn-secondary" title="Export Transactions to Excel" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:4px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Excel
+              </button>
+              <button onclick="exportOwnerReportPDF('transactions')" class="btn-secondary" title="Export Transactions to PDF" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:4px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                PDF
+              </button>
+              <button onclick="exportTransactionsCSV()" class="btn-secondary" style="padding:0.35rem 0.75rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text2); border-radius:4px; cursor:pointer;">CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="orders-tbl">
+              <thead>
+                <tr><th>Order ID</th><th>Customer Name</th><th>Date</th><th>Items</th><th>Total (₱)</th><th>Status</th></tr>
+              </thead>
+              <tbody id="repTransTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-orders" class="owner-tab-content">
+        <div class="owner-hero-inner" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem">
+          <div>
+            <div class="owner-title">All <span>Orders</span></div>
+            <div class="owner-sub" style="margin-top:0.25rem">View, filter, inspect, and print customer orders ledger.</div>
+          </div>
+        </div>
+        <div class="widget-box" style="margin-top: 1rem;">
+          <div class="orders-wrap">
+            <div class="orders-toolbar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <span id="ordersCount">—</span>
+              <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                <select class="orders-search" id="ordersSort" onchange="filterOrders()">
+                  <option value="dateDesc">Newest</option>
+                  <option value="dateAsc">Oldest</option>
+                  <option value="statusPending">Status: Pending First</option>
+                  <option value="totalDesc">Total: Highest</option>
+                  <option value="totalAsc">Total: Lowest</option>
+                </select>
+                <input class="orders-search" type="text" id="ordersSearch" placeholder="Search order / customer..." oninput="filterOrders()">
+                <button class="btn-secondary" onclick="printOrdersLedger()" title="Print Current Orders List" style="padding:0.4rem 0.8rem; font-size:0.8rem; background:var(--s2); border:1px solid var(--border); color:var(--text1); border-radius:6px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Print
+                </button>
+              </div>
+            </div>
+            <table class="orders-tbl">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total (₱)</th>
+                  <th>Pymt Status</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: CUSTOMERS -->
+      <div id="tab-customers" class="owner-tab-content">
+        <div class="owner-hero-inner">
+          <div class="owner-title">Registered <span>Customers</span></div>
+        </div>
+        <div class="widget-box" style="margin-top: 1rem;">
+          <div class="table-wrap">
+            <table class="orders-tbl">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Address</th><th>Status</th></tr>
+              </thead>
+              <tbody id="customersTbody">
+                <tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text3)">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: SYSTEM LOGS -->
+      <div id="tab-logs" class="owner-tab-content">
+        <div class="owner-hero-inner">
+          <div>
+            <div class="owner-title">System &amp; Security <span>Audit Logs</span></div>
+            <div class="owner-sub">Real-time monitoring of security events, administrative operations, and system activities.</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; align-items:center">
+            <button class="btn-primary" onclick="exportAuditLogsCSV()" style="padding:0.45rem 0.9rem; font-size:0.85rem">Export CSV</button>
+            <button class="btn-clear-audit" onclick="clearAuditLog()" style="padding:0.45rem 0.9rem; font-size:0.85rem">Clear Log</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin:1.5rem 0">
+          <div style="background:var(--s2); padding:1rem 1.2rem; border-radius:8px; border:1px solid var(--border)">
+            <div style="font-size:0.7rem; color:var(--text3); text-transform:uppercase; font-weight:700">Total Events</div>
+            <div id="auditKpiTotalOwner" style="font-size:1.5rem; font-weight:800; color:var(--text); margin-top:4px">0</div>
+          </div>
+          <div style="background:var(--s2); padding:1rem 1.2rem; border-radius:8px; border:1px solid var(--border)">
+            <div style="font-size:0.7rem; color:var(--text3); text-transform:uppercase; font-weight:700">Security Events</div>
+            <div id="auditKpiSecurityOwner" style="font-size:1.5rem; font-weight:800; color:#ef4444; margin-top:4px">0</div>
+          </div>
+          <div style="background:var(--s2); padding:1rem 1.2rem; border-radius:8px; border:1px solid var(--border)">
+            <div style="font-size:0.7rem; color:var(--text3); text-transform:uppercase; font-weight:700">Admin Actions</div>
+            <div id="auditKpiAdminOwner" style="font-size:1.5rem; font-weight:800; color:#3b82f6; margin-top:4px">0</div>
+          </div>
+          <div style="background:var(--s2); padding:1rem 1.2rem; border-radius:8px; border:1px solid var(--border)">
+            <div style="font-size:0.7rem; color:var(--text3); text-transform:uppercase; font-weight:700">Stock Movements</div>
+            <div id="auditKpiInventoryOwner" style="font-size:1.5rem; font-weight:800; color:#10b981; margin-top:4px">0</div>
+          </div>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="toolbar" style="margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; background: var(--s2); padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; flex:1">
+            <input type="text" class="form-input" id="auditSearchInputOwner" placeholder="Search by actor, target, details..." oninput="renderAudit('owner')" style="min-width:200px; flex:1; height:36px">
+            <select class="filter-sel" id="auditTypeFilterOwner" onchange="renderAudit('owner')" style="min-width:140px; height:36px">
+              <option value="all">All Categories</option>
+              <option value="security">Security Events</option>
+              <option value="orders">Orders &amp; Transactions</option>
+              <option value="inventory">Inventory &amp; Stock</option>
+              <option value="products">Product Catalog</option>
+              <option value="admin">Admin &amp; Accounts</option>
+            </select>
+            <select class="filter-sel" id="auditSeverityFilterOwner" onchange="renderAudit('owner')" style="min-width:120px; height:36px">
+              <option value="all">All Severities</option>
+              <option value="info">Info</option>
+              <option value="warn">Warning</option>
+              <option value="security">Security Alert</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Audit List -->
+        <div style="background:var(--s2); border:1px solid var(--border); border-radius:8px; overflow:hidden">
+          <div id="auditListOwner" class="audit-list"></div>
+        </div>
+      </div>
+
+    </div><!-- /owner-wrap -->
+
+
+  <!-- Order Details Modal -->
+  <div class="modal-overlay" id="orderDetailModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal modal-sm" style="max-width: 550px">
+      <div class="modal-header">
+        <h2>Order Details <span id="mdlOrderId"
+            style="font-size:0.8rem;color:var(--text3);margin-left:0.5rem;font-family:'JetBrains Mono',monospace"></span>
+        </h2>
+        <button class="modal-close"
+          onclick="document.getElementById('orderDetailModal').classList.remove('open')">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div
+          style="margin-bottom:1rem;font-size:0.85rem;border-bottom:1px solid var(--border);padding-bottom:1rem;line-height:1.6">
+          <div><strong>Customer:</strong> <span id="mdlCust"></span></div>
+          <div><strong>Email:</strong> <span id="mdlEmail"></span></div>
+          <div><strong>Date:</strong> <span id="mdlDate" style="font-weight:600;color:var(--text)"></span></div>
+          <div><strong>Status:</strong> <span id="mdlStatus" class="ostatus"
+              style="float:none;display:inline-block;margin-left:5px"></span></div>
+          <div style="margin-top:4px"><strong>Payment Method:</strong> <span id="mdlPayment"
+              style="font-weight:700;color:var(--accent);text-transform:uppercase"></span></div>
+        </div>
+        <div id="mdlExtra"></div>
+        <div style="font-weight:700;margin-bottom:0.5rem;font-size:0.9rem">Items</div>
+        <div id="mdlItems"
+          style="background:var(--s2);padding:1rem;border-radius:8px;max-height:300px;overflow-y:auto;margin-bottom:1.5rem">
+        </div>
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.1rem;border-top:1px solid var(--border);padding-top:1rem">
+          <span>Total</span>
+          <span id="mdlTotal" style="color:#16a34a;font-family:'JetBrains Mono',monospace"></span>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.25rem; border-top:1px solid var(--border); padding-top:1rem;">
+          <button type="button" class="btn-secondary" onclick="document.getElementById('orderDetailModal').classList.remove('open')">Close</button>
+          <button type="button" class="btn-primary" onclick="printSingleOrderInvoice()" style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; font-size:0.85rem; font-weight:700; border-radius:6px; cursor:pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print / Save Receipt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal" style="max-width: 600px">
+      <div class="modal-header">
+        <h2>Account Management</h2>
+        <button class="modal-close" onclick="document.getElementById('settingsModal').classList.remove('open')">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Tab buttons -->
+        <div style="display:flex; gap:1rem; border-bottom:1px solid var(--border); margin-bottom:1.5rem">
+          <button onclick="document.getElementById('setTabAdmin').style.display='block'; document.getElementById('setTabAccount').style.display='none'; this.style.borderBottom='2px solid var(--accent)'; this.nextElementSibling.style.borderBottom='none'" style="background:none; border:none; color:var(--text); padding:0.5rem 1rem; cursor:pointer; font-weight:600; border-bottom:2px solid var(--accent)">Admin Management</button>
+          <button onclick="document.getElementById('setTabAccount').style.display='block'; document.getElementById('setTabAdmin').style.display='none'; this.style.borderBottom='2px solid var(--accent)'; this.previousElementSibling.style.borderBottom='none'" style="background:none; border:none; color:var(--text); padding:0.5rem 1rem; cursor:pointer; font-weight:600">Account Security</button>
+        </div>
+
+        <!-- Tab 1: Admin Management -->
+        <div id="setTabAdmin">
+          <p style="font-size: 0.85rem; color: var(--text3); margin-bottom: 1.5rem; line-height: 1.5;">Register new administrator accounts for your team.</p>
+          <form id="registerAdminForm" onsubmit="handleRegisterAdmin(event)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+              <div>
+                <label class="form-label">Full Name</label>
+                <input type="text" id="adminRegName" class="form-input" placeholder="Juan Dela Cruz" required>
+              </div>
+              <div>
+                <label class="form-label">Email Address</label>
+                <input type="email" id="adminRegEmail" class="form-input" placeholder="admin@digispex.com" required>
+              </div>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+              <label class="form-label">Temporary Password</label>
+              <input type="password" id="adminRegPassword" class="form-input" placeholder="Min 6 characters" minlength="6" required>
+            </div>
+            <div id="adminRegError" style="color: #ef4444; font-size: 0.85rem; margin-bottom: 1rem; display: none;"></div>
+            <button type="submit" id="adminRegBtn" class="btn-primary" style="width: 100%;">Create Admin Account</button>
+          </form>
+        </div>
+
+        <!-- Tab 2: Account Security -->
+        <div id="setTabAccount" style="display:none">
+          <p style="font-size: 0.85rem; color: var(--text3); margin-bottom: 1.5rem; line-height: 1.5;">Update your login credentials. Note: Email changes may require verification.</p>
+          <form id="accountSettingsForm" onsubmit="handleUpdateAccount(event)">
+            <div style="margin-bottom: 1rem;">
+              <label class="form-label">New Email Address</label>
+              <input type="email" id="accSetEmail" class="form-input" placeholder="owner@digispex.com">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+              <label class="form-label">New Password</label>
+              <input type="password" id="accSetPassword" class="form-input" placeholder="Min 6 characters">
+            </div>
+            <div id="accSetError" style="color: #ef4444; font-size: 0.85rem; margin-bottom: 1rem; display: none;"></div>
+            <button type="submit" id="accSetBtn" class="btn-primary" style="width: 100%;">Save Changes</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /owner-main -->
+</div><!-- /owner-layout -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="javascript/supabase-client.js"></script>
+  <script src="javascript/supabase-sync.js?v=13"></script>
+  <script src="javascript/messaging.js"></script>
+  <script src="javascript/auth-modal.js?v=6"></script>
+
+  <!-- Chart.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+  <!-- SheetJS for Excel (.xlsx) Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <script src="javascript/owner.js?v=22"></script>
+</body>
+</html>

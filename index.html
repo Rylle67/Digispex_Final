@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digispex — PC Parts &amp; Custom Builds</title>
+  <meta name="description"
+    content="Digispex Online Shop — Browse  PC components, gaming laptops, and curated package builds. Customize your dream PC with our real-time compatibility checker and benchmark tool.">
+  <meta name="keywords"
+    content="PC parts, computer components, custom PC builder, gaming laptops, GPU, CPU, motherboard, RAM, Philippines">
+  <meta name="author" content="Digispex">
+  <meta name="theme-color" content="#0a0f1c">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digispex —  PC Parts, Laptops & Custom Builds">
+  <meta property="og:description"
+    content="Browse PC components, gaming laptops, and curated package builds. Customize your dream PC with real-time compatibility checking.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:site_name" content="Digispex Online Shop">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Digispex —  PC Parts & Custom Builds">
+  <meta name="twitter:description" content="Browse  PC components, gaming laptops, and curated package builds.">
+  <meta name="twitter:image" content="assets/logo.png">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ztzxujgoxiumliuvlzpr.supabase.co">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://ztzxujgoxiumliuvlzpr.supabase.co">
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <!-- Combined Stylesheet (90% fewer render-blocking network requests) -->
+  <link rel="stylesheet" href="css/bundle.css?v=1">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" media="print" onload="this.media='all'" />
+  <meta name="robots" content="index, follow">
+  <script>
+    (function () {
+      var t = localStorage.getItem('ds_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ElectronicsStore",
+    "name": "Digispex",
+    "image": "https://digispex.com/assets/logo.png",
+    "description": "Digispex Online Shop — Browse PC components, gaming laptops, and curated package builds.",
+    "url": "https://digispex.com",
+    "telephone": "+639123456789",
+    "priceRange": "₱₱",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Barangay Dadiangas East",
+      "addressLocality": "General Santos City",
+      "addressRegion": "South Cotabato",
+      "postalCode": "9500",
+      "addressCountry": "PH"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <nav>
+    <!-- Hamburger menu (Mobile) -->
+    <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileSidebar()"
+      aria-label="Toggle navigation">
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+
+    <div class="nav-logo" onclick="showPage('home')">
+      <img src="assets/logo.png" class="nav-logo-img" alt="Digispex Logo" width="38" height="38"
+        onerror="this.style.display='none';this.nextElementSibling.nextElementSibling.style.display='inline-block'">
+      <span class="logo-text">Digispex</span>
+      <span class="logo-dot" style="display:none"></span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('home')">Home</button>
+      <button class="nav-tab" onclick="showPage('store')">Store</button>
+      <button class="nav-tab" onclick="showPage('laptops')">Laptops <span class="nav-tab-new">NEW</span></button>
+      <button class="nav-tab" onclick="showPage('packages')">Packages <span class="nav-tab-pkg">PKG</span></button>
+      <button class="nav-tab" onclick="showPage('builder')">PC Builder</button>
+      <button class="nav-tab" id="navWishlistTab" onclick="showPage('wishlist')">Wishlist <span
+          class="wishlist-nav-badge" id="wishlistNavBadge" style="display:none">0</span></button>
+      <button class="nav-tab" id="navOrdersTab" onclick="showPage('orders')" style="display:none">Orders</button>
+    </div>
+    <div class="nav-actions">
+      <!-- Notifications -->
+      <div class="notif-bell-wrap" id="notifBellWrap" style="display:none">
+        <button class="notif-bell-btn" onclick="toggleNotifDropdown(event)" title="Notifications"
+          aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+        </button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-header">
+            <span class="notif-header-title">Notifications</span>
+            <div class="notif-header-actions">
+              <button class="notif-mark-all-btn" onclick="markAllNotifRead()">Mark all read</button>
+              <button class="notif-clear-btn" onclick="clearAllNotif()">Clear all</button>
+            </div>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div style="position:relative" id="navMsgWrap">
+        <button class="notif-bell-btn" onclick="showPage('orders')" title="Messages" aria-label="Messages"
+          style="display:none" id="navMsgBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="notif-badge msg-badge" id="msgBadge" style="display:none;background:var(--accent3)">0</span>
+        </button>
+      </div>
+
+      <!-- Theme toggle -->
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Switch to Light Mode"
+        aria-label="Switch to Light Mode">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-sun-icon">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+      </button>
+
+      <!-- Cart -->
+      <button class="cart-btn" id="navCartBtn" onclick="showPage('cart')" style="display:none">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <!-- Login/Register -->
+      <div id="navAuthGuest" class="nav-auth-group" style="display:flex">
+        <a class="nav-auth-btn nav-login-btn" href="login.html">Login</a>
+        <a class="nav-auth-btn nav-register-btn" href="register.html">Register</a>
+      </div>
+
+      <!-- User profile -->
+      <div id="navAuthUser" class="nav-auth-group nav-user-area" style="display:none; align-items:center; gap:0.5rem;">
+        <img id="navUserAvatar" src="assets/default-avatar.png" alt="Profile" width="32" height="32"
+          style="width:32px; height:32px; border-radius:50%; object-fit:cover; cursor:pointer; border: 1px solid var(--border);"
+          onclick="showPage('profile')"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'#333\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'">
+        <span class="nav-user-label" id="navUserLabel" style="cursor:pointer;" onclick="showPage('profile')">User</span>
+        <button class="nav-auth-btn nav-logout-btn" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileSidebar()"></div>
+  <div class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-header">
+      <div class="nav-logo" onclick="showPage('home'); toggleMobileSidebar()">
+        <img src="assets/logo.png" class="nav-logo-img" alt="Digispex Logo" width="38" height="38">
+        <span class="logo-text">Digispex</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleMobileSidebar()">&#10005;</button>
+    </div>
+    <div class="sidebar-content">
+      <div class="sidebar-nav">
+        <button class="sidebar-link" onclick="showPage('home')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home
+        </button>
+        <button class="sidebar-link" onclick="showPage('store')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="12" x="2" y="7" rx="2" ry="2"></rect>
+            <path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" x2="14" y1="12" y2="12"></line>
+            <line x1="12" x2="12" y1="10" y2="14"></line>
+          </svg>
+          Store
+        </button>
+        <button class="sidebar-link" onclick="showPage('laptops')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="12" x="3" y="4" rx="2" ry="2"></rect>
+            <line x1="2" x2="22" y1="20" y2="20"></line>
+          </svg>
+          Laptops <span class="nav-tab-new" style="margin-left:auto">NEW</span>
+        </button>
+        <button class="sidebar-link" onclick="showPage('packages')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7.5 4.27 9 5.15"></path>
+            <path
+              d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+            </path>
+            <path d="m3.3 7 8.7 5 8.7-5"></path>
+            <path d="M12 22V12"></path>
+          </svg>
+          Packages <span class="nav-tab-pkg" style="margin-left:auto">PKG</span>
+        </button>
+        <button class="sidebar-link" onclick="showPage('builder')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+            </path>
+          </svg>
+          PC Builder
+        </button>
+        <button class="sidebar-link" id="sidebarWishlist" onclick="showPage('wishlist')" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+            </path>
+          </svg>
+          Wishlist
+        </button>
+        <button class="sidebar-link" id="sidebarOrders" onclick="showPage('orders')" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          Orders
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-actions">
+        <div id="sidebarAuthGuest" style="display:flex; flex-direction: column; gap: 0.5rem;">
+          <a class="nav-auth-btn nav-login-btn" href="login.html" style="text-align:center">Login</a>
+          <a class="nav-auth-btn nav-register-btn" href="register.html" style="text-align:center">Register</a>
+        </div>
+        <div id="sidebarAuthUser" style="display:none; flex-direction: column; gap: 0.5rem;">
+          <div class="sidebar-user-info" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;"
+            onclick="showPage('profile'); toggleMobileSidebar()">
+            <img id="sidebarUserAvatar" src="assets/default-avatar.png" alt="Profile"
+              style="width:40px; height:40px; border-radius:50%; object-fit:cover; border: 1px solid var(--border);"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'#333\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'">
+            <span id="sidebarUserLabel" style="font-weight:600; font-size: 0.9rem;">User</span>
+          </div>
+          <button class="nav-auth-btn nav-logout-btn" onclick="handleLogout()" style="width:100%">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-scanline"></div>
+      <div class="hero-eyebrow"> PC Parts &bull; Laptops &bull; Custom Builds</div>
+      <div class="hero-logo" data-reveal="scale-in">
+        <img src="assets/logo.png" alt="Digispex Logo" width="140" height="140" fetchpriority="high">
+      </div>
+      <h1 class="hero-title" data-text="DIGISPEX ONLINE SHOP">Digispex<br><span>ONLINE SHOP</span></h1>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('packages')">Browse Packages</button>
+        <button class="btn-secondary" onclick="showPage('builder')">Custom Build &rarr;</button>
+      </div>
+    </div>
+    <div id="flashDealsSection">
+      <div class="section-block" data-reveal>
+        <div class="section-header">
+          <div>
+            <div class="section-title">Flash Deals</div>
+            <div class="section-sub">Limited time offers &mdash; curated by our team</div>
+          </div>
+          <button class="btn-secondary btn-sm" onclick="showPage('store')">View Store &rarr;</button>
+        </div>
+        <div class="deal-cards" id="dealCards"></div>
+      </div>
+    </div>
+    <div class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Featured Packages</div>
+          <div class="section-sub">Ready-to-ship bundles — fully customizable</div>
+        </div>
+        <button class="btn-secondary btn-sm" onclick="showPage('packages')">View All &rarr;</button>
+      </div>
+      <div class="packages-grid" id="featuredPackages"></div>
+    </div>
+
+  </div>
+
+  <!-- STORE -->
+  <div id="page-store" class="page">
+    <div class="section-title">Hardware &amp; Supply Store</div>
+    <div class="section-sub" id="storeSubtitle">Browse PC components, printers, inks, and accessories</div>
+    <div class="store-toolbar">
+      <input type="text" class="search-bar" placeholder="Search components, printers, inks..." id="searchInput"
+        oninput="debouncedRenderStore()">
+      <select class="sort-select" onchange="setSort(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name A-Z</option>
+        <option value="wishlist" id="sortWishlistOption">My Wishlist</option>
+      </select>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <!-- LAPTOPS -->
+  <div id="page-laptops" class="page">
+    <div class="section-title">Laptop Store</div>
+    <div class="section-sub" id="laptopSubtitle">Gaming, Ultrabook, Office and Creator laptops</div>
+    <div class="laptop-sort-row">
+      <input type="text" class="search-bar" id="laptopSearch" placeholder="Search laptops..." oninput="debouncedRenderLaptops()"
+        style="max-width:260px">
+      <select class="sort-select" id="laptopSort" onchange="renderLaptops()">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price Low to High</option>
+        <option value="price-desc">Price High to Low</option>
+        <option value="name">Name A-Z</option>
+      </select>
+    </div>
+    <div class="laptop-filter-tags" id="laptopTags"></div>
+    <div class="laptops-grid" id="laptopsGrid"></div>
+  </div>
+
+  <!-- PACKAGES -->
+  <div id="page-packages" class="page">
+    <div class="packages-hero">
+      <div class="section-title">Package Customization</div>
+      <div class="section-sub" style="max-width:560px;margin:0.4rem auto">Pick a curated bundle and swap any component
+        to your liking — all with built-in savings</div>
+      <div class="pkg-cat-strip" id="pkgCatStrip" style="justify-content:center;margin-top:1.25rem"></div>
+    </div>
+    <div class="packages-grid" id="allPackagesGrid"></div>
+  </div>
+
+  <!-- BUILDER -->
+  <div id="page-builder" class="page">
+    <div class="section-title">Custom PC Builder</div>
+    <div class="section-sub">Select components and check compatibility in real-time</div>
+
+    <div class="builder-layout">
+      <div>
+        <div class="builder-slots" id="builderSlots"></div>
+        <div class="builder-actions">
+          <button class="btn-benchmark" onclick="openBenchmark()">Benchmark</button>
+          <button class="btn-share-build" onclick="openShareBuildModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            Share Build
+          </button>
+          <button class="btn-secondary" onclick="clearBuild()">Clear</button>
+        </div>
+        <!-- Shared Build Import Banner (injected by JS when ?build= param detected) -->
+        <div id="sharedBuildBanner" class="shared-build-banner" style="display:none"></div>
+      </div>
+      <div class="builder-sidebar">
+        <div class="rig-rating-card">
+          <div class="rig-rating-header-row">
+            <div class="rig-rating-label">PERFORMANCE SMOOTHNESS</div>
+            <button type="button" class="btn-info-popover-trigger" onclick="openSmoothnessInfoModal()"
+              title="View calculation methodology &amp; formula" aria-label="Calculation Info">?</button>
+          </div>
+          <div class="rig-rating-gauge">
+            <svg viewBox="0 0 100 100" class="rating-svg">
+              <circle cx="50" cy="50" r="42" class="rating-track" />
+              <circle cx="50" cy="50" r="42" class="rating-arc" id="rigRatingArc"
+                style="stroke-dasharray:263.9;stroke-dashoffset:263.9;transform:rotate(-90deg);transform-origin:50px 50px" />
+            </svg>
+            <div class="rating-value" id="rigRatingValue">0</div>
+          </div>
+          <div class="rig-rating-badge" id="rigRatingBadge">EMPTY RIG</div>
+          <div class="rig-breakdown" id="rigBreakdown" style="display:none">
+            <div class="rb-row"><span>Gaming Tier</span><span id="rbGamingTier">1080p</span></div>
+            <div class="rb-row"><span>CPU Score</span><span id="rbCPU">0</span></div>
+            <div class="rb-row"><span>GPU Score</span><span id="rbGPU">0</span></div>
+            <div class="rb-row"><span>RAM &amp; Storage</span><span id="rbMisc">0</span></div>
+            <div class="rb-bottleneck" id="rbBottleneck">Balanced</div>
+          </div>
+        </div>
+        <div class="power-meter-card">
+          <div class="power-header"><span class="power-title">Power Draw</span><span class="power-pct"
+              id="powerPct">---</span></div>
+          <div class="power-track">
+            <div class="power-fill" id="powerFill" style="width:0%"></div>
+          </div>
+          <div class="power-labels"><span id="powerDraw" style="color:var(--text3)">0W draw</span><span id="powerPSU"
+              style="color:var(--text3)">No PSU</span></div>
+          <div id="powerStatus"
+            style="text-align:right; font-size:0.65rem; margin-top:0.35rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px">
+          </div>
+        </div>
+        <div class="summary-card">
+          <h3>Build Summary <span id="partCount">0/8 parts</span></h3>
+          <div class="summary-lines" id="summaryLines"></div>
+          <div id="buildTotal" class="summary-line total"><span>Total</span><span>P0</span></div>
+          <button class="btn-primary btn-full" onclick="addBuilderToCart(event)" style="margin-top:1rem">Add Build to
+            Cart</button>
+          <button class="btn-share-build-sidebar" onclick="openShareBuildModal()" style="margin-top:0.5rem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            Share This Build
+          </button>
+          <button class="btn-save-build-sidebar" id="btnSaveBuildSidebar" onclick="openSaveBuildModal()"
+            style="margin-top:0.5rem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"
+              style="vertical-align:middle;margin-right:4px">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            Save Build to Wishlist
+          </button>
+          <button type="button" class="btn-quotation-sidebar" onclick="openBuildQuotationModal()"
+            style="margin-top:0.5rem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              style="vertical-align:middle;margin-right:4px">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Print / Export Quotation (PDF)
+          </button>
+        </div>
+        <div class="compat-panel">
+          <h3>Compatibility Check</h3>
+          <div id="compatResults"></div>
+          <div id="overallCompat" class="overall-compat neutral">Select components to check</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <!-- WISHLIST PAGE -->
+  <div id="page-wishlist" class="page">
+    <div class="wishlist-page-header">
+      <!-- Heart icon -->
+      <svg class="wishlist-page-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"
+        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06
+               a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78
+               1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+      <div class="section-title" style="margin:0">My Wishlist</div>
+    </div>
+    <div class="wishlist-page-count" id="wishlistPageCount">0 saved items</div>
+
+    <!-- Wishlist Navigation Tabs -->
+    <div class="wishlist-nav-tabs">
+      <button class="wl-tab-btn active" id="wlTabProducts" onclick="switchWishlistTab('products')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          style="vertical-align:middle;margin-right:6px">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        Saved Products (<span id="wlProdCount">0</span>)
+      </button>
+      <button class="wl-tab-btn" id="wlTabBuilds" onclick="switchWishlistTab('builds')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          style="vertical-align:middle;margin-right:6px">
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <line x1="8" x2="16" y1="21" />
+          <line x1="12" x2="12" y1="17" />
+        </svg>
+        Saved Custom PC Builds (<span id="wlBuildCount">0</span>)
+      </button>
+    </div>
+
+    <!-- Empty state (shown when wishlist is empty) -->
+    <div class="wishlist-empty" id="wishlistEmpty" style="display:none">
+      <svg class="wishlist-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06
+               a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78
+               1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+      <div class="wishlist-empty-title" id="wishlistEmptyTitle">Your wishlist is empty</div>
+      <div class="wishlist-empty-sub" id="wishlistEmptySub">
+        Browse the store and tap the heart icon on any product to save it here.
+      </div>
+      <button class="btn-primary btn-sm" id="wishlistEmptyBtn" onclick="showPage('store')">Browse Store</button>
+    </div>
+
+    <!-- Products grid (hidden when empty or on builds tab) -->
+    <div class="wishlist-grid" id="wishlistGrid"></div>
+
+    <!-- Custom PC Builds grid (shown on builds tab) -->
+    <div class="wishlist-builds-grid" id="wishlistBuildsGrid" style="display:none"></div>
+  </div>
+
+  <div id="page-cart" class="page">
+    <div class="section-title">Shopping Cart</div>
+    <div class="section-sub">Review your items before checkout</div>
+    <div id="cartContent"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="page-profile" class="page" style="padding-top: 2rem;">
+    <div class="sp-profile-container">
+      <!-- Left Sidebar -->
+      <div class="sp-sidebar">
+        <div class="sp-user-info">
+          <div class="sp-user-avatar-wrap">
+            <img id="spAvatar" src="assets/default-avatar.png"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'#333\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'"
+              alt="Avatar">
+          </div>
+          <div class="sp-user-text">
+            <div id="spUsername">Username</div>
+            <div class="sp-user-badge">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Customer
+            </div>
+            <div class="sp-edit-link" onclick="document.getElementById('spUsernameInput').focus()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              Edit Profile
+            </div>
+          </div>
+        </div>
+        <div class="sp-nav">
+          <div class="sp-nav-group">
+            <div class="sp-nav-title active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              My Account
+            </div>
+            <div class="sp-subnav">
+              <a href="#" class="active" onclick="switchProfileTab('profile', this)">Profile</a>
+              <a href="#" onclick="switchProfileTab('addresses', this)">Addresses</a>
+              <a href="#" onclick="switchProfileTab('password', this)">Change Password</a>
+            </div>
+          </div>
+          <div class="sp-nav-title clickable" onclick="showPage('orders')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            My Purchase
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Main -->
+      <div class="sp-main">
+        <div class="sp-header">
+          <h2 id="spMainTitle">My Profile</h2>
+          <p id="spMainDesc">Manage and protect your account</p>
+        </div>
+        <div class="sp-content" id="spTabProfile">
+          <form class="sp-form" id="spProfileForm" onsubmit="handleProfileUpdate(event)">
+            <div class="sp-left-col">
+              <div class="sp-row">
+                <label>Username</label>
+                <input type="text" id="spUsernameInput" placeholder="Username" class="sp-input">
+              </div>
+              <div class="sp-row">
+                <label>Name</label>
+                <div class="sp-val" id="spNameDisplay">name</div>
+              </div>
+              <div class="sp-row">
+                <label>Email</label>
+                <div class="sp-val" id="spEmailDisplay">user@example.com <a href="#" class="sp-change"
+                    onclick="toggleEmailEdit(event)">Change</a></div>
+                <div id="spEmailEditWrapper" style="display:none; flex:1;">
+                  <input type="email" id="spEmailInput" class="sp-input" placeholder="new.email@example.com"
+                    autocomplete="email">
+                  <div class="sp-phone-hint">Note: Email changes may require clicking a confirmation link sent to your inbox.</div>
+                </div>
+              </div>
+              <div class="sp-row">
+                <label>Phone Number</label>
+                <div class="sp-val" id="spPhoneDisplay">*********90 <a href="#" class="sp-change"
+                    onclick="togglePhoneEdit()">Change</a></div>
+                <div id="spPhoneEditWrapper" style="display:none; flex:1;">
+                  <div class="sp-phone-input-wrap">
+                    <div class="sp-phone-prefix">
+                      <img src="assets/ph-flag.png" alt="PH" class="sp-phone-flag"> <span>+63</span>
+                    </div>
+                    <input type="tel" id="spPhoneInput" class="sp-input" placeholder="9123456789" maxlength="10"
+                      inputmode="numeric" autocomplete="tel-national">
+                  </div>
+                  <div class="sp-phone-hint">10-digit PH number (e.g. 9123456789)</div>
+                </div>
+              </div>
+
+              <div class="sp-row" style="margin-top: 1.5rem;">
+                <label></label>
+                <button type="submit" class="sp-save-btn" id="spSaveBtn">Save Changes</button>
+              </div>
+              <div id="profileContactMsg" class="profile-msg"></div>
+            </div>
+
+            <div class="sp-right-col">
+              <div class="sp-avatar-box">
+                <div class="sp-avatar-lg-wrap">
+                  <img id="spAvatarLarge" class="sp-avatar-lg" src="assets/default-avatar.png"
+                    onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'#333\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'"
+                    alt="Avatar">
+                  <button type="button" class="sp-avatar-badge-btn"
+                    onclick="document.getElementById('spAvatarInput').click()" title="Upload new photo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" class="sp-btn-select-img"
+                  onclick="document.getElementById('spAvatarInput').click()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  Select Image
+                </button>
+                <button type="button" id="spAvatarCancelBtn" class="sp-btn-cancel-avatar" style="display:none;"
+                  onclick="revertPendingAvatar()" title="Cancel photo selection">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                  Cancel Preview
+                </button>
+                <input type="file" id="spAvatarInput" style="display:none" accept="image/jpeg, image/png"
+                  onchange="handleAvatarUpload(event)">
+                <div class="sp-avatar-hint">
+                  <div class="sp-avatar-hint-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    <span>Max size: <strong>1 MB</strong></span>
+                  </div>
+                  <div class="sp-avatar-hint-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Extensions: <strong>.JPEG, .PNG</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="sp-content" id="spTabAddresses" style="display:none">
+          <!-- Address List View -->
+          <div id="spAddressListView">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700;">Saved Delivery Addresses</h3>
+                <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text3);">Manage your default and backup
+                  shipping destinations</p>
+              </div>
+              <button type="button" class="sp-save-btn" onclick="showAddressForm()"
+                style="margin: 0; padding: 9px 18px; font-size: 0.88rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add New Address
+              </button>
+            </div>
+            <div id="spAddressListContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Dynamic Address Cards will be injected here -->
+            </div>
+            <!-- Archived Addresses Collapsible Section -->
+            <div id="spArchivedSection" class="sp-archived-section" style="display: none;">
+              <button type="button" class="sp-archived-toggle-btn" id="spArchivedToggleBtn" onclick="toggleArchivedAddresses()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 8v13H3V8"></path>
+                  <path d="M1 3h22v5H1z"></path>
+                  <path d="M10 12h4"></path>
+                </svg>
+                <span id="spArchivedToggleText">Archived Addresses (0)</span>
+                <svg id="spArchivedChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.2s ease;">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="spArchivedListContainer" style="display: none; flex-direction: column; gap: 0.85rem; margin-top: 1rem;">
+                <!-- Archived cards dynamically rendered here -->
+              </div>
+            </div>
+          </div>
+          <form class="sp-form" id="spAddressForm" onsubmit="handleAddressUpdate(event)"
+            style="display: none; padding: 1.75rem; border: 1px solid var(--border); border-radius: 16px; background: var(--surface2); flex-direction: column;">
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; width: 100%;">
+              <h3 style="margin: 0; font-size: 1.2rem; font-weight: 700;">Address Details</h3>
+              <button type="button" onclick="hideAddressForm()"
+                style="background: none; border: none; color: var(--text3); cursor: pointer; padding: 4px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <input type="hidden" id="spAddressIdInput">
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; width: 100%;">
+              <input type="text" id="spFullNameInput" placeholder="Full Name" class="sp-input"
+                style="flex:1; min-width: 200px;" required>
+              <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column;">
+                <div class="sp-phone-input-wrap">
+                  <div class="sp-phone-prefix">
+                    <img src="assets/ph-flag.png" alt="PH" class="sp-phone-flag"> <span>+63</span>
+                  </div>
+                  <input type="tel" id="spPhoneInputAddr" placeholder="9123456789" class="sp-input" style="flex:1"
+                    maxlength="10" inputmode="numeric" autocomplete="tel-national" required>
+                </div>
+                <div class="sp-phone-hint">10-digit PH number (e.g. 9123456789)</div>
+              </div>
+            </div>
+            <div style="margin-bottom: 1rem; width: 100%;">
+              <input type="text" id="spRegionInput" placeholder="Region, Province, City, Barangay" class="sp-input"
+                style="width: 100%" required>
+            </div>
+            <div style="margin-bottom: 1rem; width: 100%;">
+              <input type="text" id="spZipInput" placeholder="Postal Code" class="sp-input" style="width: 100%"
+                required>
+            </div>
+            <div style="margin-bottom: 1rem; width: 100%;">
+              <textarea id="spStreetInput" placeholder="Street Name, Building, House No." class="sp-input" rows="2"
+                style="width: 100%" required></textarea>
+            </div>
+            <div style="margin-bottom: 1rem; width: 100%;">
+              <textarea id="spAdditionalInfoInput" placeholder="Additional Info (e.g. Landmarks, specific directions)"
+                class="sp-input" rows="2" style="width: 100%"></textarea>
+            </div>
+
+            <div style="margin-bottom: 1.5rem; width: 100%;">
+              <button type="button" class="btn-secondary"
+                style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.9rem; border-style: dashed; border-color: var(--accent); color: var(--accent); border-radius: 10px; font-weight: 600;"
+                onclick="openAddressMapModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                  <line x1="8" y1="2" x2="8" y2="18"></line>
+                  <line x1="16" y1="6" x2="16" y2="22"></line>
+                </svg>
+                Pin Location on Map
+              </button>
+            </div>
+
+            <div style="margin-bottom: 1.5rem; width: 100%;">
+              <label
+                style="display:flex; align-items:center; gap: 0.5rem; font-weight: 500; cursor: pointer; font-size: 0.9rem; color: var(--text2);">
+                <input type="checkbox" id="spAddressDefaultInput"
+                  style="accent-color: var(--accent); width: 16px; height: 16px;"> Set as Default Address
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem; width: 100%;">
+              <button type="button" class="btn-secondary" onclick="hideAddressForm()"
+                style="padding: 10px 20px; border-radius: 10px;">Cancel</button>
+              <button type="submit" class="sp-save-btn" id="spSaveAddressBtn"
+                style="margin: 0; padding: 10px 24px;">Save Address</button>
+            </div>
+            <div id="profileAddressMsg" class="profile-msg"></div>
+          </form>
+        </div>
+
+        <div class="sp-content" id="spTabPassword" style="display:none">
+          <form class="sp-form" id="spPasswordForm" onsubmit="handleCustomerUpdatePassword(event)"
+            style="max-width: 600px; display: block;">
+            <div class="sp-left-col" style="padding-right: 0;">
+              <div class="sp-row">
+                <label>Current Password</label>
+                <div style="position:relative; flex-grow:1; width: 100%;">
+                  <input type="password" id="spCurrentPassword" placeholder="Current Password" class="sp-input"
+                    style="width:100%; padding-right:40px;" required>
+                  <button type="button" class="auth-eye-btn" onclick="togglePasswordVis('spCurrentPassword', this)"
+                    style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text3); cursor:pointer; display:flex; align-items:center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="sp-row">
+                <label>New Password</label>
+                <div style="position:relative; flex-grow:1; width: 100%;">
+                  <input type="password" id="spNewPassword" placeholder="New Password (min 6 characters)"
+                    class="sp-input" style="width:100%; padding-right:40px;" required minlength="6">
+                  <button type="button" class="auth-eye-btn" onclick="togglePasswordVis('spNewPassword', this)"
+                    style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text3); cursor:pointer; display:flex; align-items:center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="sp-row">
+                <label>Confirm Password</label>
+                <div style="position:relative; flex-grow:1; width: 100%;">
+                  <input type="password" id="spConfirmNewPassword" placeholder="Confirm New Password" class="sp-input"
+                    style="width:100%; padding-right:40px;" required minlength="6">
+                  <button type="button" class="auth-eye-btn" onclick="togglePasswordVis('spConfirmNewPassword', this)"
+                    style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text3); cursor:pointer; display:flex; align-items:center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sp-row" style="margin-top: 1.5rem;">
+                <label></label>
+                <button type="submit" class="sp-save-btn" id="spSavePasswordBtn">Update Password</button>
+              </div>
+              <div id="profilePasswordMsg" class="profile-msg"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ORDERS -->
+  <div id="page-orders" class="page">
+    <div class="section-title">My Orders</div>
+    <div class="section-sub">Track your order history</div>
+
+    <div class="order-tabs">
+      <button class="order-tab-btn active" onclick="setOrderTab('All', this)">All</button>
+      <button class="order-tab-btn" onclick="setOrderTab('To Pay', this)">To Pay</button>
+      <button class="order-tab-btn" onclick="setOrderTab('To Ship', this)">To Ship</button>
+      <button class="order-tab-btn" onclick="setOrderTab('To Receive', this)">To Receive</button>
+      <button class="order-tab-btn" onclick="setOrderTab('Completed', this)">Completed</button>
+      <button class="order-tab-btn" onclick="setOrderTab('Cancelled', this)">Cancelled</button>
+    </div>
+
+    <div id="ordersContent"></div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="selectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Select Component</h2><button class="modal-close" onclick="closeModal()">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-product-grid" id="modalProducts"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal modal-checkout">
+      <div class="modal-header">
+        <h2>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Checkout
+        </h2>
+        <button class="modal-close"
+          onclick="document.getElementById('checkoutModal').classList.remove('open')">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <!-- 3-Step Guided Stepper -->
+        <div class="ds-checkout-steps">
+          <div class="ds-step-item done" id="dsStepCart">
+            <span class="ds-step-num">&#10003;</span>
+            <span>Cart</span>
+          </div>
+          <div class="ds-step-line active" id="dsLine1"></div>
+          <div class="ds-step-item active" id="dsStepDelivery">
+            <span class="ds-step-num">2</span>
+            <span>Delivery</span>
+          </div>
+          <div class="ds-step-line" id="dsLine2"></div>
+          <div class="ds-step-item" id="dsStepPayment">
+            <span class="ds-step-num">3</span>
+            <span>Payment</span>
+          </div>
+        </div>
+
+        <!-- Order Summary Toggle -->
+        <div class="co-summary-toggle" onclick="toggleOrderSummary()">
+          <div class="co-summary-left">
+            <div class="co-summary-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <span class="co-summary-label">Order Summary</span>
+          </div>
+          <span class="co-summary-total" id="coSummaryTotal">&#8369;0</span>
+          <span class="co-summary-arrow" id="coSummaryArrow">&#9660;</span>
+        </div>
+        <div class="co-summary-panel" id="coSummaryPanel" style="display:none">
+          <div class="co-summary-items" id="coSummaryItems"></div>
+          <div class="co-summary-breakdown" id="coSummaryBreakdown"></div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+          <!-- Promo Code -->
+          <div class="co-section-label">
+            <span>Promo Code</span>
+            <span class="co-section-label-tag">Optional coupon discount</span>
+          </div>
+          <div class="co-promo-wrap">
+            <input class="form-input" id="coPromoCodeInput" placeholder="Enter promo code (e.g. SUMMER10)">
+            <button class="btn-secondary co-promo-btn" type="button" onclick="applyPromoCode()">Apply</button>
+          </div>
+          <div id="coPromoMsg" style="font-size:0.8rem;margin-bottom:0.75rem;color:var(--text2)"></div>
+
+          <!-- Contact -->
+          <div class="co-section-label">
+            <span>Contact Details</span>
+            <span class="co-section-label-tag">&#10003; Account Verified</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input class="form-input" id="firstName" placeholder="Juan"
+                required readonly></div>
+            <div class="form-group"><label>Last Name</label><input class="form-input" id="lastName"
+                placeholder="dela Cruz" required readonly></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input class="form-input" id="email" type="email"
+              placeholder="juan@example.com" required readonly></div>
+          <div class="form-group"><label>Phone Number</label><input class="form-input" id="phone" type="tel"
+              placeholder="+63 912 345 6789" required></div>
+
+          <!-- Delivery Address -->
+          <div class="co-section-label" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span>Delivery Destination</span>
+              <span class="co-section-label-tag">Shipping Address</span>
+            </div>
+            <button type="button" class="btn-text-action" id="coEditAddressBtn" onclick="toggleCheckoutAddressEdit()" style="font-size:0.75rem;color:var(--accent);background:none;border:none;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:4px">
+              &#9999;&#65039; Edit / Custom Address
+            </button>
+          </div>
+          <div class="form-group" id="coSavedAddressesGroup" style="display:none;">
+            <label>Saved Addresses</label>
+            <select class="form-input" id="coSavedAddresses" onchange="applySavedAddress()"></select>
+          </div>
+          <div class="form-group"><label>Street Name, Building, House No.</label><input class="form-input" id="coStreet"
+              placeholder="123 Rizal St, Barangay…" required readonly oninput="onCheckoutAddressChange()"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Region, Province, City, Barangay</label><input class="form-input"
+                id="coRegion" placeholder="Region 12, South Cotabato, General Santos City" required readonly oninput="onCheckoutAddressChange()"></div>
+            <div class="form-group"><label>Postal Code</label><input class="form-input" id="coZip" placeholder="9500"
+                required readonly>
+            </div>
+          </div>
+
+          <!-- Additional Info — house number, landmark, floor, etc. -->
+          <div class="form-group">
+            <label>Delivery Instructions / Landmarks <span class="co-field-opt" style="font-size:0.75rem; color:var(--text3);">(optional)</span></label>
+            <textarea class="form-input co-additional-info" id="additionalInfo"
+              placeholder="House number, landmark, subdivision, gate code, floor, delivery notes, etc." rows="2" readonly></textarea>
+          </div>
+
+          <!-- Payment Method Card in Checkout -->
+          <div class="co-section-label">
+            <span>Payment Method</span>
+            <span class="co-section-label-tag" id="coPaymentStatusTag">Required</span>
+          </div>
+          <div class="co-payment-card" id="coPaymentCard" onclick="openPaymentReview()">
+            <div class="co-payment-card-left">
+              <div class="co-payment-card-icon" id="coPaymentCardIcon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+              </div>
+              <div class="co-payment-card-text">
+                <div class="co-payment-card-title" id="coPaymentCardTitle">Select Payment Method</div>
+                <div class="co-payment-card-subtitle" id="coPaymentCardSub">GCash, Maya, Cash on Delivery, or Store Pickup</div>
+              </div>
+            </div>
+            <div class="co-payment-card-action" id="coPaymentCardAction">
+              <span>Choose</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- Hidden Payment method field -->
+          <input type="hidden" id="selectedPaymentMethod" name="paymentMethod">
+
+          <div class="co-action-row">
+            <button type="button" class="btn-secondary co-btn-secondary"
+              onclick="document.getElementById('checkoutModal').classList.remove('open')">Cancel</button>
+            <button type="submit" class="btn-primary co-btn-primary" id="coPlaceOrderBtn">
+              <span id="coPlaceOrderBtnText">Proceed to Payment</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Amazon-style Order Confirmation Modal -->
+  <div class="modal-overlay" id="amzConfirmModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal modal-amz-confirm">
+      <div class="amz-header">
+        <h2>Review your order</h2>
+        <button type="button" class="modal-close"
+          onclick="document.getElementById('amzConfirmModal').classList.remove('open')">&#10005;</button>
+      </div>
+      <div class="amz-body">
+        <div class="amz-split">
+          <div class="amz-details">
+            <div class="amz-box">
+              <h3>Shipping address</h3>
+              <div id="amzAddress" class="amz-text"></div>
+            </div>
+            <div class="amz-box">
+              <h3>Payment method</h3>
+              <div id="amzPayment" class="amz-text"
+                style="font-weight:700; color:var(--accent); text-transform:uppercase;"></div>
+            </div>
+            <div class="amz-box">
+              <h3>Items to review</h3>
+              <div id="amzItems" class="amz-items-list"></div>
+            </div>
+          </div>
+          <div class="amz-summary-box" style="display: flex; flex-direction: column;">
+            <button type="button" class="btn-primary amz-place-btn" onclick="finalizeOrder()">Confirm Order</button>
+            <button type="button" class="btn-secondary amz-back-btn"
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s;"
+              onclick="document.getElementById('amzConfirmModal').classList.remove('open')">Go Back</button>
+            <div class="amz-terms" style="margin-top: 1rem; margin-bottom: 0.5rem;">By placing your order, you agree to
+              DigiSpex's privacy notice and conditions of use.</div>
+            <div class="amz-divider"></div>
+            <h3 class="amz-summary-title">Order Summary</h3>
+            <div class="amz-summary-row"><span>Items:</span><span id="amzSubtotal"></span></div>
+            <div class="amz-summary-row"><span>Shipping &amp; handling:</span><span id="amzShipping"></span></div>
+            <div class="amz-divider" style="margin-top:0.75rem;"></div>
+            <div class="amz-summary-total"><span>Order total:</span><span id="amzTotal"
+                style="color:var(--red);"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Final Confirmation Dialog -->
+  <div class="modal-overlay" id="orderFinalConfirmModal">
+    <div class="order-final-confirm-dialog">
+      <div class="ofc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path
+            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+      </div>
+      <h2 class="ofc-title">Confirm Your Order</h2>
+      <p class="ofc-subtitle">Are you sure you want to place this order? This action cannot be undone.</p>
+      <div class="ofc-actions">
+        <button type="button" class="ofc-btn-cancel" id="ofcCancelBtn"
+          onclick="document.getElementById('orderFinalConfirmModal').classList.remove('open')">
+          Not yet
+        </button>
+        <button type="button" class="ofc-btn-confirm" id="ofcConfirmBtn" onclick="executeFinalizeOrder()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+          Yes, Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Order Reason Modal -->
+  <div class="modal-overlay" id="cancelReasonModal">
+    <div class="cancel-reason-dialog">
+      <div class="cr-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path
+            d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        </svg>
+      </div>
+      <h2 class="cr-title">Cancel Order</h2>
+      <p class="cr-subtitle">Please let us know why you want to cancel. Your request will be reviewed by our team.</p>
+      <div class="cr-chips" id="crChips">
+        <button type="button" class="cancel-chip" onclick="selectCancelChip(this)">Changed my mind</button>
+        <button type="button" class="cancel-chip" onclick="selectCancelChip(this)">Found a better price</button>
+        <button type="button" class="cancel-chip" onclick="selectCancelChip(this)">Ordered by mistake</button>
+        <button type="button" class="cancel-chip" onclick="selectCancelChip(this)">Delivery too long</button>
+        <button type="button" class="cancel-chip" onclick="selectCancelChip(this)">Item no longer needed</button>
+        <button type="button" class="cancel-chip" onclick="selectCancelChip(this)">Other reason</button>
+      </div>
+      <textarea class="cr-textarea" id="crReasonText" placeholder="Add more details (optional)..." rows="3"
+        maxlength="300"></textarea>
+      <div class="cr-char-count"><span id="crCharCount">0</span>/300</div>
+      <div class="cr-actions">
+        <button type="button" class="cr-btn-back"
+          onclick="document.getElementById('cancelReasonModal').classList.remove('open')">
+          Keep Order
+        </button>
+        <button type="button" class="cr-btn-submit" id="crSubmitBtn" onclick="submitCancelRequest()" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+          Send Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Return / Refund Request Modal -->
+  <div class="modal-overlay" id="returnRefundModal" onclick="if(event.target===this) closeReturnRefundModal()">
+    <div class="cancel-reason-dialog" style="max-width: 520px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem 1.6rem;">
+      <div class="cr-icon" style="background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.18);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 28px; height: 28px;">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </div>
+      <h2 class="cr-title">Return / Refund Request</h2>
+      <p class="cr-subtitle" style="margin-bottom: 1rem;">
+        Received order <span id="rrOrderIdBadge" style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700"></span>.
+        Please tell us about the issue and our support team will assist you.
+      </p>
+
+      <!-- Order Summary Card -->
+      <div id="rrOrderItemsSummary" style="background:var(--surface2);padding:0.75rem 0.9rem;border-radius:10px;border:1px solid var(--border);margin-bottom:1.1rem;font-size:0.8rem">
+      </div>
+
+      <!-- Preferred Solution Type -->
+      <div style="margin-bottom: 1rem;">
+        <label style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:0.4rem;display:block">
+          Preferred Resolution
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <label style="padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--surface2)">
+            <input type="radio" name="rrTypeRadio" value="Return & Refund" checked onchange="_updateRrSubmitState()">
+            <div>
+              <div style="font-weight:600;font-size:0.8rem">Return &amp; Refund</div>
+              <div style="font-size:0.68rem;color:var(--text3)">Return for full refund</div>
+            </div>
+          </label>
+          <label style="padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--surface2)">
+            <input type="radio" name="rrTypeRadio" value="Replacement / Exchange" onchange="_updateRrSubmitState()">
+            <div>
+              <div style="font-weight:600;font-size:0.8rem">Replacement</div>
+              <div style="font-size:0.68rem;color:var(--text3)">Exchange defective item</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Reason Chips -->
+      <div style="margin-bottom: 0.85rem;">
+        <label style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:0.4rem;display:block">
+          Reason for Return / Refund
+        </label>
+        <div class="cr-chips" id="rrChips" style="gap:0.4rem;margin-bottom:0">
+          <button type="button" class="cancel-chip rr-chip" onclick="selectRrChip(this)">Defective / Not working</button>
+          <button type="button" class="cancel-chip rr-chip" onclick="selectRrChip(this)">Damaged in transit</button>
+          <button type="button" class="cancel-chip rr-chip" onclick="selectRrChip(this)">Missing components / items</button>
+          <button type="button" class="cancel-chip rr-chip" onclick="selectRrChip(this)">Does not match description</button>
+          <button type="button" class="cancel-chip rr-chip" onclick="selectRrChip(this)">Custom PC build issue</button>
+          <button type="button" class="cancel-chip rr-chip" onclick="selectRrChip(this)">Other issue</button>
+        </div>
+      </div>
+
+      <!-- Description Textarea -->
+      <div style="margin-bottom: 0.85rem;">
+        <label style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:0.4rem;display:block">
+          Describe the problem
+        </label>
+        <textarea class="cr-textarea" id="rrNotesText" placeholder="Please provide specific details (e.g., error symptoms, parts affected)..." rows="3" maxlength="350" oninput="_rrTextareaInput()"></textarea>
+        <div class="cr-char-count" style="margin-bottom:0.5rem"><span id="rrCharCount">0</span>/350</div>
+      </div>
+
+      <!-- Photo Proof Attachment (Optional) -->
+      <div style="margin-bottom: 1.25rem;">
+        <label style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:0.4rem;display:block">
+          Attach Photo Evidence (Optional)
+        </label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="file" id="rrPhotoFileInput" accept="image/*" style="display:none" onchange="_handleRrPhotoUpload(event)">
+          <button type="button" class="cr-btn-back" style="flex:none;padding:0.45rem 0.85rem;font-size:0.78rem;display:inline-flex;align-items:center;gap:5px" onclick="document.getElementById('rrPhotoFileInput').click()">
+            📷 Choose Photo
+          </button>
+          <input type="text" id="rrPhotoUrlInput" class="cr-textarea" placeholder="or paste image URL..." style="min-height:unset;height:34px;padding:0.35rem 0.65rem;font-size:0.78rem" oninput="_handleRrPhotoUrl(this.value)">
+        </div>
+        <div id="rrPhotoPreviewContainer" style="display:none;margin-top:8px;position:relative;width:max-content">
+          <img id="rrPhotoPreviewImg" src="" alt="Proof Preview" style="max-height:75px;border-radius:6px;border:1px solid var(--border);display:block">
+          <button type="button" style="position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1" onclick="_clearRrPhoto()">✕</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="cr-actions">
+        <button type="button" class="cr-btn-back" onclick="closeReturnRefundModal()">
+          Back
+        </button>
+        <button type="button" class="cr-btn-submit" id="rrSubmitBtn" style="background:linear-gradient(135deg, #ef4444, #dc2626);box-shadow:0 4px 16px rgba(239,68,68,0.3)" onclick="submitReturnRefundRequest()" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          Submit Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Real-Time Order Tracking Modal -->
+  <div class="modal-overlay" id="orderTrackingModal" onclick="if(event.target===this) closeOrderTrackingModal()">
+    <div class="modal modal-tracking" style="max-width: 620px; width: 95%;">
+      <div class="modal-header" style="border-bottom: 1px solid var(--border); padding-bottom: 0.9rem;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <h2 style="margin:0;font-size:1.15rem">Order Tracking</h2>
+            <span id="trkStatusBadge" class="order-status pending"
+              style="font-size:0.7rem;padding:2px 8px">PENDING</span>
+          </div>
+          <div style="font-size:0.75rem;color:var(--text3);margin-top:3px">
+            Order ID: <span id="trkOrderId"
+              style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent)"></span>
+            &bull; Placed on <span id="trkOrderDate"></span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeOrderTrackingModal()">&#10005;</button>
+      </div>
+
+      <div class="modal-body" style="padding: 1.25rem 1.5rem; max-height: 75vh; overflow-y: auto;">
+        <!-- Live Visual Stepper -->
+        <div class="trk-stepper-wrap" style="margin-bottom:1.5rem">
+          <div
+            style="font-size:0.75rem;font-weight:700;color:var(--text2);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.5px">
+            Shipment Progress</div>
+          <div class="order-stepper" id="trkStepper" style="margin:0 0 1rem 0">
+            <div class="order-stepper-track"></div>
+            <div class="order-stepper-progress" id="trkStepperProg" style="width: 0%"></div>
+            <div class="order-step-node" id="trkStep1">
+              <div class="order-step-icon">1</div>
+              <span class="order-step-title">Placed</span>
+            </div>
+            <div class="order-step-node" id="trkStep2">
+              <div class="order-step-icon">2</div>
+              <span class="order-step-title">Verified</span>
+            </div>
+            <div class="order-step-node" id="trkStep3">
+              <div class="order-step-icon">3</div>
+              <span class="order-step-title">Processing</span>
+            </div>
+            <div class="order-step-node" id="trkStep4">
+              <div class="order-step-icon">4</div>
+              <span class="order-step-title" id="trkStep4Title">Shipped</span>
+            </div>
+            <div class="order-step-node" id="trkStep5">
+              <div class="order-step-icon">5</div>
+              <span class="order-step-title">Received</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestones Timeline History -->
+        <div
+          style="font-size:0.75rem;font-weight:700;color:var(--text2);margin-bottom:0.6rem;text-transform:uppercase;letter-spacing:0.5px">
+          Milestone History</div>
+        <div id="trkTimelineList" class="trk-timeline-list"
+          style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.25rem"></div>
+
+        <!-- Destination & Payment Details Section -->
+        <div
+          style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;background:var(--surface2);border-radius:10px;padding:1rem;border:1px solid var(--border)">
+          <div>
+            <div style="font-size:0.68rem;text-transform:uppercase;color:var(--text3);font-weight:700">Delivery
+              Destination</div>
+            <div id="trkAddressText" style="font-size:0.8rem;color:var(--text);margin-top:3px;line-height:1.4">—</div>
+          </div>
+          <div>
+            <div style="font-size:0.68rem;text-transform:uppercase;color:var(--text3);font-weight:700">Payment &
+              Security</div>
+            <div id="trkPaymentText" style="font-size:0.8rem;color:var(--text);margin-top:3px;line-height:1.4">—</div>
+            <div id="trkPaymentStatusBadge" style="margin-top:4px"></div>
+          </div>
+        </div>
+
+        <!-- Items Summary in Tracking -->
+        <div
+          style="font-size:0.75rem;font-weight:700;color:var(--text2);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.5px">
+          Ordered Items</div>
+        <div id="trkItemsList"
+          style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.75rem;max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+        </div>
+      </div>
+      <div class="modal-footer"
+        style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1.5rem;border-top:1px solid var(--border)">
+        <div style="font-size:0.72rem;color:var(--text3);display:flex;align-items:center;gap:4px">
+          <span>🔒 256-Bit SSL Encrypted Verification</span>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" onclick="closeOrderTrackingModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="benchmarkModal">
+    <div class="modal modal-benchmark">
+      <div class="modal-header">
+        <h2>Game Benchmark</h2><button class="modal-close" onclick="closeBenchmarkModal()">X</button>
+      </div>
+      <div class="modal-body">
+        <div id="bmPreRun">
+          <div class="bm-intro-text">Run a simulated benchmark across <strong>8 AAA games</strong> using your current
+            build.</div>
+          <div class="bm-part-chips" id="bmBuildPreview"></div>
+          <div class="bm-game-list-preview">
+            <div class="bm-glp-title">Games in this benchmark:</div>
+            <div class="bm-glp-grid" id="bmGameListGrid"></div>
+          </div><button class="btn-primary bm-run-btn" onclick="startBenchmark()">Run Benchmark</button>
+        </div>
+        <div id="bmRunning" style="display:none">
+          <div class="bm-progress-header">
+            <div class="bm-current-game" id="bmCurrentGame">Initialising...</div>
+            <div class="bm-current-fps" id="bmCurrentFPS">--- FPS</div>
+          </div>
+          <div class="bm-progress-track">
+            <div class="bm-progress-fill" id="bmProgressBar"></div>
+          </div>
+          <div class="bm-progress-pct" id="bmProgressPct">0%</div>
+          <div class="bm-live-log" id="bmLiveLog"></div>
+        </div>
+        <div id="bmResults" style="display:none">
+          <div class="bm-score-banner" id="bmScoreBanner"></div>
+          <div class="bm-avg-row" id="bmAvgFPS"></div>
+          <div class="bm-game-results" id="bmGameResults"></div>
+          <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap"><button class="btn-primary"
+              onclick="startBenchmark()">Run Again</button><button class="btn-secondary"
+              onclick="closeBenchmarkModal()">Close</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance Smoothness Calculation Basis Modal -->
+  <div class="modal-overlay" id="smoothnessInfoModal">
+    <div class="modal" style="max-width:680px;width:100%">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:1.15rem;margin:0;display:flex;align-items:center;gap:0.5rem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            Performance Smoothness Engine
+          </h2>
+          <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Evaluation Methodology &amp; Mathematical
+            Scoring Model</div>
+        </div>
+        <button class="modal-close" onclick="closeSmoothnessInfoModal()">X</button>
+      </div>
+      <div class="modal-body" style="padding:1.5rem">
+        <!-- Overview summary banner -->
+        <div
+          style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:12px;padding:1rem;margin-bottom:1.25rem">
+          <div style="font-weight:700;font-size:0.85rem;color:var(--accent-light);margin-bottom:0.25rem">What is
+            "Performance Smoothness"?</div>
+          <p style="font-size:0.8rem;color:var(--text2);margin:0;line-height:1.5">
+            A real-time, deterministic 0–100 index evaluating a custom rig's ability to sustain <strong>frame-time
+              consistency</strong>, minimize <strong>1% low frame drops</strong>, and eliminate thermal or electrical
+            throttling across competitive gaming and heavy productivity.
+          </p>
+        </div>
+
+        <!-- 1. The Core Formula -->
+        <div style="margin-bottom:1.25rem">
+          <div
+            style="font-size:0.75rem;font-weight:700;letter-spacing:1px;color:var(--text3);text-transform:uppercase;margin-bottom:0.5rem">
+            1. Baseline Weighted Composite Formula</div>
+          <div
+            style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent);text-align:center;box-shadow:inset 0 1px 3px rgba(0,0,0,0.3)">
+            Score = (GPU × 0.50) + (CPU × 0.30) + (RAM × 0.10) + (Storage × 0.10)
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.75rem">
+            <div
+              style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.75rem">
+              <div style="font-weight:700;font-size:0.75rem;color:var(--text1)">🎮 GPU (50% Weight)</div>
+              <div style="font-size:0.7rem;color:var(--text3);margin-top:2px">80% Rasterization + 20% Ray Tracing /
+                Compute</div>
+            </div>
+            <div
+              style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.75rem">
+              <div style="font-weight:700;font-size:0.75rem;color:var(--text1)">⚡ CPU (30% Weight)</div>
+              <div style="font-size:0.7rem;color:var(--text3);margin-top:2px">45% Single-core IPC + 55% Multi-core
+                Compute</div>
+            </div>
+            <div
+              style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.75rem">
+              <div style="font-weight:700;font-size:0.75rem;color:var(--text1)">🧠 RAM (10% Weight)</div>
+              <div style="font-size:0.7rem;color:var(--text3);margin-top:2px">Frequency, Channel Bandwidth &amp; Memory
+                Latency</div>
+            </div>
+            <div
+              style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.75rem">
+              <div style="font-weight:700;font-size:0.75rem;color:var(--text1)">💾 Storage (10% Weight)</div>
+              <div style="font-size:0.7rem;color:var(--text3);margin-top:2px">PCIe NVMe vs SATA I/O (Prevents Streaming
+                Stutter)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Synergy Bonuses -->
+        <div style="margin-bottom:1.25rem">
+          <div
+            style="font-size:0.75rem;font-weight:700;letter-spacing:1px;color:var(--text3);text-transform:uppercase;margin-bottom:0.5rem">
+            2. Architectural Synergy Bonuses (+7 Max Points)</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <div
+              style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>Platform Match:</strong> CPU generation
+                directly matches Motherboard chipset</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--green)">+3 pts</span>
+            </div>
+            <div
+              style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>Memory Controller Sweet-Spot:</strong> RAM
+                speed matches CPU integrated memory controller</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--green)">+2 pts</span>
+            </div>
+            <div
+              style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>NVMe Acceleration:</strong> High-bandwidth
+                storage eliminating asset streaming stutters</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--green)">+2 pts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Dynamic Bottleneck & Protection Deductions -->
+        <div style="margin-bottom:1.25rem">
+          <div
+            style="font-size:0.75rem;font-weight:700;letter-spacing:1px;color:var(--text3);text-transform:uppercase;margin-bottom:0.5rem">
+            3. Bottleneck &amp; Thermal Protection Deductions</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <div
+              style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>CPU Bottleneck (Gap &lt; -25):</strong>
+                High-end GPU choked by low-tier CPU (Frame spikes)</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--red)">-((|Gap| - 25) × 0.55)</span>
+            </div>
+            <div
+              style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>GPU Bottleneck (Gap &gt; +35):</strong>
+                Flagship CPU paired with entry-level GPU</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--yellow)">-((Gap - 35) × 0.25)</span>
+            </div>
+            <div
+              style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>Thermal Throttling:</strong> CPU TDP &gt; 125W
+                with stock or inadequate cooling</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--red)">-10 pts</span>
+            </div>
+            <div
+              style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:0.75rem;color:var(--text2)"><strong>PSU Overload Headroom:</strong> System power
+                draw exceeding 90% of rated PSU capacity</span>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--red)">-12 pts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Workload Tier Mapping -->
+        <div style="margin-bottom:1.5rem">
+          <div
+            style="font-size:0.75rem;font-weight:700;letter-spacing:1px;color:var(--text3);text-transform:uppercase;margin-bottom:0.5rem">
+            4. Capability Tiers &amp; Target Resolutions</div>
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit, minmax(110px, 1fr));gap:0.5rem;text-align:center">
+            <div
+              style="border:1px solid rgba(255,0,68,0.3);background:rgba(255,0,68,0.06);border-radius:8px;padding:0.5rem">
+              <div style="color:#ff0044;font-weight:700;font-size:0.8rem">85–100</div>
+              <div style="font-size:0.65rem;color:var(--text2);margin-top:2px">4K Flagship</div>
+            </div>
+            <div
+              style="border:1px solid rgba(255,107,53,0.3);background:rgba(255,107,53,0.06);border-radius:8px;padding:0.5rem">
+              <div style="color:#ff6b35;font-weight:700;font-size:0.8rem">65–84</div>
+              <div style="font-size:0.65rem;color:var(--text2);margin-top:2px">1440p High-End</div>
+            </div>
+            <div
+              style="border:1px solid rgba(245,158,11,0.3);background:rgba(245,158,11,0.06);border-radius:8px;padding:0.5rem">
+              <div style="color:#f59e0b;font-weight:700;font-size:0.8rem">50–64</div>
+              <div style="font-size:0.65rem;color:var(--text2);margin-top:2px">1080p Ultra</div>
+            </div>
+            <div
+              style="border:1px solid rgba(59,130,246,0.3);background:rgba(59,130,246,0.06);border-radius:8px;padding:0.5rem">
+              <div style="color:#3b82f6;font-weight:700;font-size:0.8rem">35–49</div>
+              <div style="font-size:0.65rem;color:var(--text2);margin-top:2px">1080p Esports</div>
+            </div>
+            <div
+              style="border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.06);border-radius:8px;padding:0.5rem">
+              <div style="color:#22c55e;font-weight:700;font-size:0.8rem">&lt; 35</div>
+              <div style="font-size:0.65rem;color:var(--text2);margin-top:2px">Office / General</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div
+          style="display:flex;justify-content:flex-end;align-items:center;border-top:1px solid var(--border);padding-top:1rem">
+          <button type="button" class="btn-secondary" onclick="closeSmoothnessInfoModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package Customizer Modal -->
+  <div class="modal-overlay" id="pkgCustomizerModal">
+    <div class="modal" style="max-width:860px;width:100%">
+      <div class="modal-header">
+        <h2 id="pkgCustTitle">Customize Package</h2><button class="modal-close"
+          onclick="document.getElementById('pkgCustomizerModal').classList.remove('open')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="pkg-customizer" id="pkgCustBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package Part Swap Modal -->
+  <div class="modal-overlay" id="pkgSwapModal">
+    <div class="modal" style="max-width:500px">
+      <div class="modal-header">
+        <h2 id="pkgSwapTitle">Choose Replacement</h2><button class="modal-close"
+          onclick="document.getElementById('pkgSwapModal').classList.remove('open')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="pkg-swap-list" id="pkgSwapList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Laptop Detail Modal -->
+  <div class="modal-overlay" id="laptopDetailModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal pdm-modal">
+      <button class="pdm-modal-close"
+        onclick="document.getElementById('laptopDetailModal').classList.remove('open')">&#x2715;</button>
+      <div id="laptopDetailBody" style="padding:0"></div>
+    </div>
+  </div>
+
+
+  <!-- Lightbox -->
+  <div class="image-viewer-overlay" id="imageViewerOverlay" onclick="if(event.target===this)closeImageViewer()"
+    role="dialog" aria-label="Image viewer" aria-modal="true">
+    <button class="image-viewer-close" onclick="closeImageViewer()" aria-label="Close image viewer">
+      &#10005;
+    </button>
+    <img class="image-viewer-img" id="imageViewerImg" src="" alt="" draggable="false">
+    <div class="image-viewer-caption" id="imageViewerCaption"></div>
+    <div class="image-viewer-hint">Click outside or press Escape to close</div>
+  </div>
+
+  <div class="fly-cart-ghost" id="flyCartGhost">+</div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="productDetailModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal pdm-modal">
+      <button class="pdm-modal-close"
+        onclick="document.getElementById('productDetailModal').classList.remove('open')">&#x2715;</button>
+      <div id="productDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Order Rating Modal -->
+  <div class="modal-overlay" id="orderRatingModal">
+    <div class="modal" style="max-width:480px;width:95%">
+      <div class="modal-header">
+        <h2 style="font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:1.4rem">Rate Your Order</h2>
+        <button class="modal-close"
+          onclick="document.getElementById('orderRatingModal').classList.remove('open')">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center;margin-bottom:1.5rem">
+          <div class="order-rating-id" id="ratingOrderId"
+            style="font-size:0.85rem;color:var(--text3);margin-bottom:0.5rem">#ORDER-ID</div>
+          <div style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">How was your experience?</div>
+
+          <div class="star-rating-input" id="orderStarRating" data-rating="0"
+            style="display:flex;justify-content:center;gap:0.75rem;margin-bottom:0.5rem">
+            <button type="button" class="star-btn" data-star="1" onclick="setOrderStarRating(1)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-star="2" onclick="setOrderStarRating(2)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-star="3" onclick="setOrderStarRating(3)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-star="4" onclick="setOrderStarRating(4)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-star="5" onclick="setOrderStarRating(5)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </button>
+          </div>
+          <div id="ratingHint" style="font-size:0.8rem;color:var(--text3)">Tap a star to rate</div>
+        </div>
+
+        <div class="form-group">
+          <label class="auth-label">Feedback <span class="auth-hint">(optional)</span></label>
+          <textarea class="form-input" id="orderFeedback" rows="3"
+            placeholder="Tell us more about the service, delivery, or packaging..."></textarea>
+        </div>
+
+        <button class="btn-primary" style="width:100%;margin-top:1rem" onclick="submitOrderRating()">Submit
+          Rating</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Build Modal -->
+  <div class="modal-overlay" id="shareBuildModal">
+    <div class="modal share-build-modal">
+      <div class="modal-header">
+        <h2 style="font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:1.4rem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          Share Your Build
+        </h2>
+        <button class="modal-close"
+          onclick="document.getElementById('shareBuildModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="share-build-preview" id="shareBuildPreview"></div>
+        <div class="share-build-link-row">
+          <input type="text" class="share-build-link-input" id="shareBuildLinkInput" readonly>
+          <button class="share-build-copy-btn" id="shareBuildCopyBtn" onclick="copyShareBuildLink()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            Copy Link
+          </button>
+        </div>
+        <div class="share-build-actions">
+          <button class="share-action-btn share-action-native" id="shareNativeBtn" onclick="nativeShareBuild()"
+            style="display:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <polyline points="16 6 12 2 8 6" />
+              <line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+            Share via App
+          </button>
+          <button class="share-action-btn share-action-text" onclick="copyBuildSummaryText()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            Copy as Text
+          </button>
+        </div>
+        <div class="share-build-hint">Your friend can open this link to see &amp; load your exact build configuration.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Custom Build to Wishlist Modal -->
+  <div class="modal-overlay" id="saveBuildModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal" style="max-width: 490px; width: 95%;">
+      <div class="modal-header">
+        <h2
+          style="font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:1.4rem;display:flex;align-items:center;gap:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"
+            style="color:var(--accent)">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          Save Build to Wishlist
+        </h2>
+        <button class="modal-close"
+          onclick="document.getElementById('saveBuildModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:1.4rem">
+        <p style="font-size:0.83rem;color:var(--text3);margin-bottom:1.1rem;line-height:1.45">
+          Save your current customized PC configuration to your personal Wishlist. You can reload this build anytime or
+          add it directly to cart as a bundle.
+        </p>
+        <label for="saveBuildNameInput"
+          style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text2);margin-bottom:0.4rem">
+          Configuration Name
+        </label>
+        <input type="text" id="saveBuildNameInput" class="form-input" placeholder="e.g. My Esports Battlestation"
+          style="width:100%;margin-bottom:1.1rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.65rem 0.85rem;color:var(--text);font-size:0.9rem">
+
+        <div id="saveBuildSummaryPreview"
+          style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.25rem;font-size:0.82rem">
+        </div>
+
+        <div style="display:flex;gap:0.75rem">
+          <button class="btn-secondary" style="flex:1"
+            onclick="document.getElementById('saveBuildModal').classList.remove('open')">Cancel</button>
+          <button class="btn-primary" style="flex:2" onclick="confirmSaveBuildToWishlist()">Save to Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Build Quotation / Official Estimate Modal -->
+  <div class="modal-overlay" id="buildQuotationModal" onclick="if(event.target===this) closeBuildQuotationModal()">
+    <div class="modal quotation-modal" style="max-width: 860px; width: 95%; max-height: 90vh;">
+      <div class="modal-header" style="border-bottom: 1px solid var(--border)">
+        <h2
+          style="font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:1.4rem;display:flex;align-items:center;gap:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          Official PC Build Quotation
+        </h2>
+        <div style="display:flex;gap:0.5rem;align-items:center">
+          <button class="btn-primary" onclick="printBuildQuotation()"
+            style="padding:0.4rem 0.85rem;font-size:0.8rem;display:flex;align-items:center;gap:5px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print / Save PDF
+          </button>
+          <button class="modal-close" onclick="closeBuildQuotationModal()">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem">
+        <!-- Printable Quotation Container -->
+        <div id="quotationPrintArea" class="quotation-document">
+          <div class="quote-header">
+            <div class="quote-brand">
+              <div class="quote-logo-row">
+                <span class="quote-brand-name">DIGISPEX</span>
+                <span class="quote-tagline">Computer Solutions &amp; Custom Rig Hub</span>
+              </div>
+              <div class="quote-store-info">
+                J. Catolico Sr. Avenue, General Santos City, 9500 South Cotabato<br>
+                Tel: (083) 552-8921 · support@digispex.ph · DTI/BIR Registered
+              </div>
+            </div>
+            <div class="quote-meta-box">
+              <div class="quote-title-badge">OFFICIAL PRICE QUOTATION</div>
+              <div class="quote-meta-line"><span>Quote Ref:</span><strong id="quoteRefNumber">DSPX-QT-2026-0000</strong>
+              </div>
+              <div class="quote-meta-line"><span>Date:</span><span id="quoteDate">Oct 13, 2026</span></div>
+              <div class="quote-meta-line"><span>Validity:</span><span>14 Days from issuance</span></div>
+              <div class="quote-meta-line"><span>Customer:</span><span id="quoteCustomerName">Valued Client /
+                  Walk-in</span></div>
+            </div>
+          </div>
+
+          <!-- Telemetry Strip -->
+          <div class="quote-telemetry-strip" id="quoteTelemetryStrip">
+            <div class="quote-telemetry-col">
+              <span class="quote-tel-label">Power Draw</span>
+              <span class="quote-tel-val" id="quotePowerDraw">--- W</span>
+            </div>
+            <div class="quote-telemetry-col">
+              <span class="quote-tel-label">Smoothness Score</span>
+              <span class="quote-tel-val" id="quoteSmoothness">-- / 100</span>
+            </div>
+            <div class="quote-telemetry-col">
+              <span class="quote-tel-label">Workload Tier</span>
+              <span class="quote-tel-val" id="quoteGamingTier">1080p Ready</span>
+            </div>
+            <div class="quote-telemetry-col">
+              <span class="quote-tel-label">Compatibility Engine</span>
+              <span class="quote-tel-val" id="quoteCompatStatus" style="color:#10b981">Verified 100% Match</span>
+            </div>
+          </div>
+
+          <!-- Parts Table -->
+          <table class="quote-parts-table">
+            <thead>
+              <tr>
+                <th style="width:5%">#</th>
+                <th style="width:20%">Slot</th>
+                <th style="width:45%">Component Description &amp; Specifications</th>
+                <th style="width:10%;text-align:center">Qty</th>
+                <th style="width:20%;text-align:right">Price (PHP)</th>
+              </tr>
+            </thead>
+            <tbody id="quotePartsTbody"></tbody>
+            <tfoot>
+              <tr class="quote-total-row">
+                <td colspan="4" style="text-align:right;font-weight:700">TOTAL ESTIMATED BUILD COST (VAT INCLUSIVE):
+                </td>
+                <td style="text-align:right;font-weight:800;font-size:1.15rem;color:#2563eb" id="quoteTotalVal">₱0</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <!-- Terms & Sign-off -->
+          <div class="quote-footer-terms">
+            <div class="quote-terms-text">
+              <strong>Terms &amp; Conditions:</strong><br>
+              1. This quotation is valid for fourteen (14) calendar days from date of generation. Prices and hardware
+              availability are subject to stock changes upon final order confirmation.<br>
+              2. Major parts carry a 1-Year Store Replacement &amp; Official Manufacturer Warranty. 7-day out-of-box
+              replacement applies for physical factory defects.<br>
+              3. System assembly and physical stress-testing are complimentary with full package orders.
+            </div>
+            <div class="quote-signoff">
+              <div class="quote-sig-line">Prepared &amp; Verified By:</div>
+              <div class="quote-sig-name">DigiSpex System Compatibility Engine</div>
+              <div class="quote-sig-sub">Authorized Computer Hardware Specialist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS MODAL -->
+  <div class="modal-overlay" id="termsModal">
+    <div class="modal" style="max-width:600px;width:95%">
+      <div class="modal-header">
+        <h2 style="font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:1.4rem">Terms & Conditions</h2>
+        <button class="modal-close"
+          onclick="document.getElementById('termsModal').classList.remove('open')">&#x2715;</button>
+      </div>
+      <div class="modal-body"
+        style="font-size:0.88rem;color:var(--text2);line-height:1.6;max-height:60vh;overflow-y:auto;padding-right:0.5rem">
+        <h4 style="color:var(--text);margin-bottom:0.5rem">1. Acceptance of Terms</h4>
+        <p style="margin-bottom:1rem">By accessing Digispex, you agree to be bound by these Terms of Service and all
+          applicable laws and regulations.</p>
+        <h4 style="color:var(--text);margin-bottom:0.5rem">2. Warranty & Support</h4>
+        <p style="margin-bottom:1rem">All computer components and custom builds come with a standard 1-year limited
+          warranty against manufacturing defects.</p>
+        <h4 style="color:var(--text);margin-bottom:0.5rem">3. Shipping & Delivery</h4>
+        <p style="margin-bottom:1rem">Delivery times are estimates and may vary based on location and courier
+          availability within the Philippines.</p>
+        <h4 style="color:var(--text);margin-bottom:0.5rem">4. Privacy Policy</h4>
+        <p>Your data is securely stored and handled according to the Data Privacy Act. We will never share your personal
+          information with third parties without consent.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="back-to-top" title="Back to Top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </div>
+    <div class="footer-container">
+      <!-- Brand -->
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="assets/logo.png" class="footer-logo-img" alt="Digispex Logo">
+          <span class="footer-logo-text">Digispex</span>
+        </div>
+        <p class="footer-bio">
+          computer hardware, custom PC builds, and laptops.
+          Expertly curated for performance and reliability.
+        </p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/profile.php?id=100094443164294" target="_blank" rel="noopener noreferrer"
+            class="social-btn" title="Follow Digispex on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="showPage('store')">Components</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('laptops')">Laptops</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('packages')">Packages</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('builder')">PC Builder</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="openTerms()">Terms & Conditions</a></li>
+          <li><a href="javascript:void(0)" onclick="openChat()">Customer Support</a></li>
+          <li><a href="javascript:void(0)" onclick="openTerms()">Shipping Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openTerms()">Warranty Info</a></li>
+        </ul>
+      </div>
+
+
+      <!-- Contact -->
+      <div class="footer-col" id="footerContact">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <img src="assets/ph-flag.png" alt="PH" class="sp-phone-flag">
+            +63 912 345 6789
+          </span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>support@digispex.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>General Santos City, Philippines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Digispex Online Shop. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="javascript:void(0)" onclick="openTerms()">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="openTerms()">Terms of Use</a>
+        <a href="javascript:void(0)" onclick="openTerms()">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <div class="modal-overlay" id="paymentReviewModal">
+    <div class="modal modal-payment-review">
+      <div class="modal-header">
+        <h2>Review &amp; Pay</h2>
+        <button class="modal-close" onclick="closePaymentReview()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pr-section-label">Order Summary</div>
+        <div class="pr-items-list" id="prItemsList"></div>
+        <div class="pr-totals" id="prTotals"></div>
+        <div class="pr-section-label" style="margin-top:1.25rem">Choose Payment Method</div>
+        <div class="pr-methods-grid">
+          <button class="pr-method-btn" id="prBtnGcash" onclick="selectPaymentReview('gcash')">
+            <div class="pr-method-logo pr-logo-gcash">
+              <img src="https://wp.logos-download.com/wp-content/uploads/2020/06/GCash_Logo.png?dl" alt="GCash"
+                class="pr-method-logo-img"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%230055ff\'%3E%3Cpath d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z\'/%3E%3C/svg%3E'">
+            </div>
+            <div class="pr-method-info">
+              <div class="pr-method-name">GCash</div>
+              <div class="pr-method-desc">e-Wallet &middot; Instant</div>
+            </div>
+            <div class="pr-method-check" id="prCheckGcash"></div>
+          </button>
+          <button class="pr-method-btn" id="prBtnMaya" onclick="selectPaymentReview('paymaya')">
+            <div class="pr-method-logo pr-logo-maya">
+              <img
+                src="https://play-lh.googleusercontent.com/fdQjxsIO8BTLaw796rQPZtLEnGEV8OJZJBJvl8dFfZLZcGf613W93z7y9dFAdDhvfqw"
+                alt="Maya" class="pr-method-logo-img"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%235ce600\'%3E%3Cpath d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z\'/%3E%3C/svg%3E'">
+            </div>
+            <div class="pr-method-info">
+              <div class="pr-method-name">Maya</div>
+              <div class="pr-method-desc">e-Wallet &middot; Instant</div>
+            </div>
+            <div class="pr-method-check" id="prCheckMaya"></div>
+          </button>
+          <button class="pr-method-btn" id="prBtnCod" onclick="selectPaymentReview('cod')">
+            <div class="pr-method-logo pr-logo-cod">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <div class="pr-method-info">
+              <div class="pr-method-name">Cash on Delivery</div>
+              <div class="pr-method-desc">Pay when it arrives</div>
+            </div>
+            <div class="pr-method-check" id="prCheckCod"></div>
+          </button>
+          <button class="pr-method-btn" id="prBtnPickup" onclick="selectPaymentReview('pickup')">
+            <div class="pr-method-logo pr-logo-pickup">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <div class="pr-method-info">
+              <div class="pr-method-name">Pay-on-pickup</div>
+              <div class="pr-method-desc">Pickup in store &middot; Pay at counter</div>
+            </div>
+            <div class="pr-method-check" id="prCheckPickup"></div>
+          </button>
+        </div>
+
+
+        <div class="pr-instructions" id="prInstructions" style="display:none"></div>
+
+        <!-- Terms and Agreement -->
+        <div class="terms-box" id="termsBox" style="display:none">
+          <div class="terms-box-header">
+            <svg class="terms-box-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span class="terms-box-title">Terms and Conditions</span>
+          </div>
+          <div class="terms-scroll" id="termsScrollContent">
+            <h4>1. Payment Processing</h4>
+            <p>By confirming your payment, you agree that Digispex will process your order upon
+              verification of your payment. For Cash on Delivery and Pay-on-pickup, payment is collected upon receipt or
+              in-store pickup of goods.</p>
+
+            <h4>2. Order Confirmation</h4>
+            <p>Your order is considered confirmed only after payment has been verified by our team.
+              You will receive a notification once your order is confirmed and being prepared.</p>
+
+            <h4>3. Pricing and Currency</h4>
+            <p>All prices are displayed in Philippine Peso (PHP).
+              Shipping is free for orders above PHP 28,500. A flat shipping fee applies to smaller orders.</p>
+
+            <h4>4. Cancellation and Refunds</h4>
+            <ul>
+              <li>Orders may be cancelled within 1 hour of placement.</li>
+              <li>Once an order is confirmed and processing, cancellation may not be possible.</li>
+              <li>Refunds for verified payments will be processed within 5&ndash;7 business days.</li>
+              <li>Defective or damaged items are eligible for replacement within 7 days of delivery.</li>
+            </ul>
+
+            <h4>5. Delivery</h4>
+            <p>Estimated delivery time is 3&ndash;7 business days within the Philippines. Digispex
+              is not responsible for delays caused by courier services or natural events.</p>
+
+            <h4>6. Privacy</h4>
+            <p>Your personal information is used solely for order fulfillment and will not be shared
+              with third parties without your consent, except as required by law.</p>
+
+            <h4>7. Acceptance</h4>
+            <p>By checking the box below, you confirm that you have read, understood, and agree
+              to these Terms and Conditions.</p>
+          </div>
+
+          <!-- Agree checkbox -->
+          <label class="terms-agree-row" for="termsCheckbox">
+            <input type="checkbox" id="termsCheckbox" class="terms-agree-checkbox" onchange="handleTermsChange(this)">
+            <span class="terms-agree-label">
+              I have read and agree to the <strong>Terms and Conditions</strong>
+            </span>
+          </label>
+        </div>
+
+        <!-- Validation error -->
+        <div class="terms-error" id="termsError"></div>
+
+        <button class="btn-primary btn-full pr-confirm-btn" id="prConfirmBtn" onclick="confirmPaymentReview()"
+          style="margin-top:1.25rem;display:none" disabled>
+          Confirm Payment Method
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal modal-auth">
+      <div class="modal-header">
+        <h2 class="modal-auth-title">Sign In</h2>
+        <button class="modal-close" onclick="closeLoginModal()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleLogin(event)" novalidate>
+          <!-- Email -->
+          <div class="auth-form-group">
+            <label class="auth-label">Email Address</label>
+            <input class="form-input" id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">
+            <span class="auth-error" id="login-err-email"></span>
+          </div>
+          <!-- Password -->
+          <div class="auth-form-group">
+            <label class="auth-label">Password</label>
+            <div class="auth-input-wrap">
+              <input class="form-input" id="loginPassword" type="password" placeholder="Your password"
+                autocomplete="current-password">
+              <button type="button" class="auth-eye-btn" onclick="togglePasswordVis('loginPassword',this)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" x2="22" y1="2" y2="22" />
+                </svg>
+              </button>
+            </div>
+            <span class="auth-error" id="login-err-password"></span>
+          </div>
+          <!-- General error -->
+          <span class="auth-error auth-error-general" id="login-err-general"></span>
+          <!-- Submit -->
+          <button type="submit" class="btn-primary btn-full auth-submit-btn">Sign In</button>
+        </form>
+        <div class="auth-footer">
+          Don't have an account?
+          <button class="auth-switch-btn" onclick="switchToRegister()">Create one</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal modal-auth">
+      <div class="modal-header">
+        <h2 class="modal-auth-title" id="regModalTitle">Create Account</h2>
+        <button class="modal-close" onclick="closeRegisterModal()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Registration Form Screen -->
+        <div id="registerScreen">
+          <form onsubmit="handleRegister(event)" novalidate>
+            <!-- Name -->
+            <div class="auth-form-group">
+              <label class="auth-label">Full Name</label>
+              <input class="form-input" id="regName" type="text" placeholder="Juan dela Cruz" autocomplete="name">
+              <span class="auth-error" id="reg-err-name"></span>
+            </div>
+            <!-- Email -->
+            <div class="auth-form-group">
+              <label class="auth-label">Email Address</label>
+              <input class="form-input" id="regEmail" type="email" placeholder="you@example.com" autocomplete="email">
+              <span class="auth-error" id="reg-err-email"></span>
+            </div>
+            <!-- Password -->
+            <div class="auth-form-group">
+              <label class="auth-label">Password <span class="auth-hint">(min. 6 characters)</span></label>
+              <div class="auth-input-wrap">
+                <input class="form-input" id="regPassword" type="password" placeholder="Create a password"
+                  autocomplete="new-password">
+                <button type="button" class="auth-eye-btn" onclick="togglePasswordVis('regPassword',this)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" x2="22" y1="2" y2="22" />
+                  </svg>
+                </button>
+              </div>
+              <div class="auth-password-strength" id="strengthBar" style="display:none">
+                <div class="strength-track">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel"></span>
+              </div>
+              <span class="auth-error" id="reg-err-password"></span>
+            </div>
+            <!-- Confirm Password -->
+            <div class="auth-form-group">
+              <label class="auth-label">Confirm Password</label>
+              <div class="auth-input-wrap">
+                <input class="form-input" id="regConfirm" type="password" placeholder="Repeat your password"
+                  autocomplete="new-password">
+                <button type="button" class="auth-eye-btn" onclick="togglePasswordVis('regConfirm',this)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" x2="22" y1="2" y2="22" />
+                  </svg>
+                </button>
+              </div>
+              <span class="auth-error" id="reg-err-confirm"></span>
+            </div>
+            <!-- Submit -->
+            <button type="submit" class="btn-primary btn-full auth-submit-btn" id="registerSubmitBtn">Create
+              Account</button>
+          </form>
+          <div class="auth-footer">
+            Already have an account?
+            <button class="auth-switch-btn" onclick="switchToLogin()">Sign in</button>
+          </div>
+        </div>
+
+        <!-- OTP Verification Screen -->
+        <div id="otpScreen" style="display:none;">
+          <div style="font-size:0.88rem;color:var(--text3);margin-bottom:1rem;text-align:center">
+            Enter the 8-digit code sent to <br><span id="displayOtpEmail"
+              style="font-weight:bold;color:var(--text);"></span>
+          </div>
+
+          <div class="auth-form-group" style="margin-top:10px;">
+            <div class="otp-row" style="display:flex; gap:0.35rem; justify-content:center; margin: 1rem 0;">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="0">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="1">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="2">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="3">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="4">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="5">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="6">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1"
+                class="otp-input reg-otp" data-index="7">
+            </div>
+            <span class="auth-error" id="reg-err-otp" style="text-align:center;"></span>
+          </div>
+
+          <button type="button" class="btn-primary btn-full auth-submit-btn" id="verifyOtpBtn" onclick="verifyOTP()">
+            Verify & Create Account
+          </button>
+
+          <div class="auth-footer" style="margin-top:12px; text-align:center;">
+            <a href="#" onclick="cancelOTP(event)"
+              style="color:var(--accent);font-size:0.85rem;text-decoration:none">&larr; Change Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+     CUSTOMER CHAT MODAL
+════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="modal modal-chat">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:0.7rem">
+          <div
+            style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px;font-size:1.15rem;line-height:1">
+              Digispex Support</div>
+            <div id="chatModalTitle"
+              style="font-size:0.68rem;color:var(--text3);font-family:'JetBrains Mono',monospace"></div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeChat()">&#10005;</button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <!-- Order info bar -->
+        <div class="chat-order-bar">
+          <div style="display:flex;align-items:center;gap:0.5rem;min-width:0">
+            <span class="chat-order-tag" id="chatOrderTag"></span>
+            <span class="chat-order-label">Support Thread</span>
+          </div>
+          <div class="chat-customer-chip" id="chatCustomerChip"></div>
+          <span class="chat-online-dot" title="Support Online"></span>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <!-- Input -->
+        <div class="chat-input-bar">
+          <textarea id="chatInput" placeholder="Type a message..." rows="1" onkeydown="chatInputKeydown(event)"
+            oninput="chatInputAutoResize(this)" autocomplete="off"></textarea>
+          <button class="chat-send-btn" onclick="sendChatMessage()" title="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Chat Photo Lightbox Viewer for Customers -->
+  <div class="modal-overlay" id="chatPhotoViewerModal" onclick="if(event.target===this)closeChatPhotoViewer()">
+    <div class="chat-photo-viewer-box">
+      <div class="chat-photo-viewer-header">
+        <span class="chat-photo-viewer-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          Delivery Proof Photo
+        </span>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <a id="chatPhotoDownloadBtn" href="#" download="digispex-delivery-proof.jpg" class="btn-action"
+            style="font-size:0.75rem;padding:0.3rem 0.65rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download
+          </a>
+          <button class="modal-close" onclick="closeChatPhotoViewer()">&times;</button>
+        </div>
+      </div>
+      <div class="chat-photo-viewer-body">
+        <img id="chatPhotoViewerImg" src="" alt="Delivery Photo">
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Quick-Action Bar & Back to Top -->
+  <div class="floating-quick-bar" id="floatingQuickBar">
+    <button class="fqb-btn fqb-btn-builder"
+      onclick="showPage('builder');const b=document.getElementById('builderSlots');if(b)b.scrollIntoView({behavior:'smooth'});"
+      title="Custom PC Builder">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <span class="fqb-label">Builder</span>
+      <span class="fqb-badge" id="fqbBuildBadge" style="display:none">0/8</span>
+    </button>
+    <div class="fqb-divider"></div>
+    <button class="fqb-btn fqb-btn-cart" onclick="showPage('cart')" title="Shopping Cart">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="fqb-label">Cart</span>
+      <span class="fqb-badge" id="fqbCartBadge">0</span>
+    </button>
+    <div class="fqb-divider fqb-divider-top" style="display:none"></div>
+    <button class="fqb-btn fqb-btn-top" id="fqbBackToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+      title="Back to top" style="display:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Map Modal -->
+  <div class="modal-overlay" id="mapModal">
+    <div class="modal" style="width: 90%; max-width: 600px; height: 75vh; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h2 style="display:flex;align-items:center;gap:8px">
+          <span>Pin Location</span>
+        </h2>
+        <button class="modal-close" onclick="closeAddressMapModal()">&#10005;</button>
+      </div>
+      <div class="modal-body"
+        style="flex: 1; padding: 0; position: relative; border-radius: 0 0 8px 8px; overflow: hidden;">
+        <div id="spAddressMap" style="width: 100%; height: 100%;"></div>
+        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+          <button class="sp-save-btn"
+            style="background: var(--accent); color: white; border: none; padding: 0.8rem 2.5rem; border-radius: 4px; font-weight: 500; font-size: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"
+            onclick="confirmAddressMap()">Confirm Location</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- LIBRARIES -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <!-- CORE SYSTEM BUNDLE -->
+  <script src="javascript/system.js?v=70" charset="UTF-8" defer></script>
+
+</body>
+
+</html>
